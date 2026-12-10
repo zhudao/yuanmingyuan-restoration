@@ -1,17 +1,20 @@
 #!/usr/bin/env node
-// 零依赖数据与资源完整性校验脚本：校验 scenes.json / contributors.json / sandboxHotspots.json、
-// public/ 下图片与 GLB 资源真实存在性及规格，以及 scripts/3d/*.py 路径洁净度。
+// 零依赖数据与资源完整性校验脚本：校验 scenes.json / contributors.json / modelHotspots.json / sceneEvidence.json、
+// 中英双语字段一致性（i18n.js）、public/ 下图片与 GLB 资源真实存在性及孤立资产清理、以及 scripts/3d/*.py 路径洁净度。
 // 用法：npm run check  或  node scripts/validate-data.mjs
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CATEGORY_EN, GARDEN_EN, STANDARD_AUTHORS } from '../src/data/i18n.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC_DIR = await fs.realpath(path.join(ROOT, 'public'));
 
 const VALID_GARDENS = new Set(['圆明园', '长春园', '绮春园']);
 const VALID_STATUSES = new Set(['done', 'open']);
+const VALID_TIERS = new Set(['A', 'B']);
+const VALID_SOURCE_TYPES = new Set(['painting', 'engraving', 'photo', 'plan', 'archive', 'site']);
 const MAX_REF_LEN = 60;
 const SVG_MAX_X = 1000;
 const SVG_MAX_Y = 700;
@@ -19,8 +22,11 @@ const GLB_WARN_BYTES = 7 * 1024 * 1024;
 const GLB_MAX_BYTES = 10 * 1024 * 1024;
 const LOCAL_PATH_PATTERNS = ['/home/', '/Users/', 'C:\\'];
 
+const CJK_RE = /[\u4e00-\u9fff]/;
+
 const errors = [];
 const warnings = [];
+const referencedPublicAssets = new Set();
 
 const err = (scope, msg) => errors.push(`[${scope}] ${msg}`);
 const warn = (scope, msg) => warnings.push(`[${scope}] ${msg}`);
@@ -54,6 +60,7 @@ async function resolvePublicAsset(relUrl, scope, fieldLabel) {
       err(scope, `${fieldLabel} 符号链接越界出 public/：${relUrl}`);
       return null;
     }
+    referencedPublicAssets.add(real);
     return real;
   } catch {
     const hint = fieldLabel === 'thumb' ? '（可运行 npm run thumb 自动从主图生成）' : '';
@@ -177,16 +184,26 @@ async function validateScenes() {
       ids.add(s.id);
     }
 
-    for (const field of ['name', 'en', 'category', 'ref']) {
+    for (const field of ['name', 'en', 'category', 'ref', 'refEn']) {
       if (!isNonEmptyStr(s?.[field])) {
         err(scope, `缺少必填字符串字段 ${field}`);
       }
+    }
+    if (isNonEmptyStr(s?.refEn)) {
+      if (CJK_RE.test(s.refEn)) err(scope, `refEn 混入中文字符：${s.refEn}`);
+      if (s.refEn.length > 140) err(scope, `refEn 长度 ${s.refEn.length} 超出 140 字符上限`);
     }
     if (!VALID_GARDENS.has(s?.garden)) {
       err(scope, `garden 值非法（须为 圆明园/长春园/绮春园）：${JSON.stringify(s?.garden)}`);
     }
     if (!VALID_STATUSES.has(s?.status)) {
       err(scope, `status 值非法（须为 done/open）：${JSON.stringify(s?.status)}`);
+    }
+    if (s?.tier !== undefined && !VALID_TIERS.has(s.tier)) {
+      err(scope, `tier 值非法（正式收录景须为 A 或 B，参见复原方法页证据分级）：${JSON.stringify(s.tier)}`);
+    }
+    if (s?.status === 'done' && !s?.tier) {
+      warn(scope, '已复原景点缺少考据分级字段 tier（建议标注 A 或 B）');
     }
     if (typeof s?.x !== 'number' || !Number.isFinite(s.x) || s.x < 0 || s.x > SVG_MAX_X) {
       err(scope, `x 坐标越界（须在 0..${SVG_MAX_X}）：${s?.x}`);
@@ -204,6 +221,12 @@ async function validateScenes() {
         if (!isNonEmptyStr(s[field])) {
           err(scope, `已复原景点缺少必填字段 ${field}`);
         }
+      }
+      if (isNonEmptyStr(s.model) && CJK_RE.test(s.model) && !isNonEmptyStr(s.modelEn)) {
+        err(scope, 'model 含中文时必须提供非空 modelEn');
+      }
+      if (s.modelEn !== undefined && (!isNonEmptyStr(s.modelEn) || CJK_RE.test(s.modelEn))) {
+        err(scope, 'modelEn 须为非空英文字符串且不可混入中文字符');
       }
 
       const imgPath = await resolvePublicAsset(s.image, scope, 'image');
@@ -245,10 +268,19 @@ async function validateScenes() {
 
     if (s?.model3d) {
       const m = s.model3d;
-      for (const field of ['glb', 'hero', 'tool', 'basis', 'license']) {
+      if (!isNonEmptyStr(s.modelEn)) {
+        err(scope, '三维景点缺少必填字段 modelEn');
+      }
+      for (const field of ['glb', 'hero', 'tool', 'toolEn', 'basis', 'basisEn', 'license']) {
         if (!isNonEmptyStr(m[field])) {
           err(scope, `model3d 缺少必填字段 ${field}`);
         }
+      }
+      if (isNonEmptyStr(m.toolEn) && CJK_RE.test(m.toolEn)) {
+        err(scope, 'model3d.toolEn 混入中文字符');
+      }
+      if (isNonEmptyStr(m.basisEn) && CJK_RE.test(m.basisEn)) {
+        err(scope, 'model3d.basisEn 混入中文字符');
       }
       const glbPath = await resolvePublicAsset(m.glb, scope, 'model3d.glb');
       if (glbPath) {
@@ -298,6 +330,11 @@ async function validateContributors(doneCount) {
     const scope = isNonEmptyStr(c?.name) ? `contributors:${c.name}` : `contributors[${i}]`;
     if (!isNonEmptyStr(c?.name)) err(scope, '缺少 name');
     if (!isNonEmptyStr(c?.role)) err(scope, '缺少 role');
+    if (!isNonEmptyStr(c?.roleEn)) {
+      err(scope, '缺少 roleEn');
+    } else if (CJK_RE.test(c.roleEn)) {
+      err(scope, 'roleEn 混入中文字符');
+    }
     if (!Number.isInteger(c?.scenes) || c.scenes < 0) {
       err(scope, `scenes 须为非负整数：${JSON.stringify(c?.scenes)}`);
     } else {
@@ -312,27 +349,181 @@ async function validateContributors(doneCount) {
   }
 }
 
-async function validateSandboxHotspots(sceneIds) {
-  const hotspots = await readJson('src/data/sandboxHotspots.json');
+function validateI18nParity(scenes) {
+  const byId = new Map(scenes.map((s) => [s.id, s]));
+
+  for (const s of scenes) {
+    const scope = isNonEmptyStr(s?.id) ? s.id : 'i18n';
+    if (s?.garden && !GARDEN_EN[s.garden]) {
+      err(scope, `garden 缺少 i18n.js 英文映射：${s.garden}`);
+    }
+    if (s?.category && !CATEGORY_EN[s.category]) {
+      err(scope, `category 缺少 i18n.js 英文映射：${s.category}`);
+    }
+    if (isNonEmptyStr(s?.en) && CJK_RE.test(s.en)) {
+      err(scope, `en 字段混入中文字符：${s.en}`);
+    }
+    const m = s?.model3d;
+    if (m && (m.viewLabels !== undefined || m.viewLabelsEn !== undefined)) {
+      const len = Array.isArray(m.views) ? m.views.length : 0;
+      if (!Array.isArray(m.viewLabels) || m.viewLabels.length !== len || !m.viewLabels.every(isNonEmptyStr)) {
+        err(scope, `model3d.viewLabels 长度须与 views（${len}）一致且全部为非空字符串`);
+      }
+      if (!Array.isArray(m.viewLabelsEn) || m.viewLabelsEn.length !== len || !m.viewLabelsEn.every(isNonEmptyStr)) {
+        err(scope, `model3d.viewLabelsEn 长度须与 views（${len}）一致且全部为非空字符串`);
+      } else if (m.viewLabelsEn.some((v) => CJK_RE.test(v))) {
+        err(scope, 'model3d.viewLabelsEn 混入中文字符');
+      }
+    }
+  }
+
+  for (const author of STANDARD_AUTHORS) {
+    const scope = `i18n:author:${author.name}`;
+    const seen = new Set();
+    for (const id of author.sceneIds || []) {
+      if (seen.has(id)) err(scope, `存在重复 sceneId：${id}`);
+      seen.add(id);
+      if (!byId.has(id)) err(scope, `引用了未知景点 id：${id}`);
+    }
+  }
+}
+
+async function validateModelHotspots(scenes) {
+  const hotspots = await readJson('src/data/modelHotspots.json');
   if (!hotspots || typeof hotspots !== 'object' || Array.isArray(hotspots)) {
-    err('sandboxHotspots.json', '须为以景点 id 为键的对象');
+    err('modelHotspots.json', '须为以景点 id 为键的对象');
     return;
   }
-  const hsIds = new Set(Object.keys(hotspots));
-  for (const id of sceneIds) {
-    if (!hsIds.has(id)) err('sandboxHotspots.json', `缺少景点热点坐标：${id}`);
+  const byId = new Map(scenes.map((s) => [s.id, s]));
+  for (const s of scenes) {
+    if (s.model3d && !hotspots[s.id]) {
+      warn(s.id, '已配置 model3d 但尚无 modelHotspots.json 三维构件热点');
+    }
   }
-  for (const id of hsIds) {
-    if (!sceneIds.has(id)) {
-      err('sandboxHotspots.json', `存在未知景点 id：${id}`);
+  for (const [id, list] of Object.entries(hotspots)) {
+    const s = byId.get(id);
+    if (!s) {
+      err('modelHotspots.json', `存在未知景点 id：${id}`);
       continue;
     }
-    const h = hotspots[id];
-    if (!Array.isArray(h?.pos) || h.pos.length !== 3 || !h.pos.every((n) => typeof n === 'number' && Number.isFinite(n))) {
-      err('sandboxHotspots.json', `${id}.pos 须为 3 元数字数组`);
+    if (!s.model3d) {
+      err('modelHotspots.json', `${id} 未配置 model3d，不应设置三维构件热点`);
     }
-    if (!Array.isArray(h?.norm) || h.norm.length !== 3 || !h.norm.every((n) => typeof n === 'number' && Number.isFinite(n))) {
-      err('sandboxHotspots.json', `${id}.norm 须为 3 元数字数组`);
+    if (!Array.isArray(list) || list.length === 0) {
+      err('modelHotspots.json', `${id} 须为非空热点数组`);
+      continue;
+    }
+    for (let i = 0; i < list.length; i++) {
+      const h = list[i];
+      const itemScope = `modelHotspots:${id}[${i}]`;
+      if (!Array.isArray(h?.pos) || h.pos.length !== 3 || !h.pos.every((n) => typeof n === 'number' && Number.isFinite(n))) {
+        err(itemScope, 'pos 须为 3 元数字数组');
+      }
+      if (!Array.isArray(h?.norm) || h.norm.length !== 3 || !h.norm.every((n) => typeof n === 'number' && Number.isFinite(n))) {
+        err(itemScope, 'norm 须为 3 元数字数组');
+      }
+      for (const f of ['label', 'labelEn', 'note', 'noteEn']) {
+        if (!isNonEmptyStr(h?.[f])) err(itemScope, `缺少必填字符串字段 ${f}`);
+      }
+    }
+  }
+}
+
+async function validateSceneEvidence(scenes) {
+  const evidence = await readJson('src/data/sceneEvidence.json');
+  if (!evidence || typeof evidence !== 'object' || Array.isArray(evidence)) {
+    err('sceneEvidence.json', '须为以景点 id 为键的对象');
+    return 0;
+  }
+  const byId = new Map(scenes.map((s) => [s.id, s]));
+  for (const s of scenes) {
+    if (s.status === 'done' && !evidence[s.id]) {
+      err('sceneEvidence.json', `已复原景点 ${s.id} 缺少考据条目`);
+    }
+  }
+  for (const [id, entry] of Object.entries(evidence)) {
+    const scope = `sceneEvidence:${id}`;
+    const s = byId.get(id);
+    if (!s) {
+      err(scope, `存在未知景点 id：${id}`);
+      continue;
+    }
+    if (s.status !== 'done') {
+      err(scope, `${id} 当前状态为 ${s.status}，不应提前配置已复原详情考据`);
+    }
+    for (const arrField of ['confirmed', 'inferred', 'confirmedEn', 'inferredEn']) {
+      if (!Array.isArray(entry?.[arrField]) || entry[arrField].length === 0 || !entry[arrField].every(isNonEmptyStr)) {
+        err(scope, `${arrField} 须为非空字符串数组`);
+      }
+    }
+    if (Array.isArray(entry?.confirmed) && Array.isArray(entry?.confirmedEn)) {
+      if (entry.confirmed.length !== entry.confirmedEn.length) {
+        err(scope, `confirmedEn 条目数（${entry.confirmedEn.length}）须与 confirmed（${entry.confirmed.length}）一致`);
+      }
+      if (entry.confirmedEn.some((t) => CJK_RE.test(t))) err(scope, 'confirmedEn 混入中文字符');
+    }
+    if (Array.isArray(entry?.inferred) && Array.isArray(entry?.inferredEn)) {
+      if (entry.inferred.length !== entry.inferredEn.length) {
+        err(scope, `inferredEn 条目数（${entry.inferredEn.length}）须与 inferred（${entry.inferred.length}）一致`);
+      }
+      if (entry.inferredEn.some((t) => CJK_RE.test(t))) err(scope, 'inferredEn 混入中文字符');
+    }
+    if (!Array.isArray(entry?.sources) || entry.sources.length === 0) {
+      err(scope, 'sources 须为非空参考来源数组');
+      continue;
+    }
+    for (let i = 0; i < entry.sources.length; i++) {
+      const src = entry.sources[i];
+      const srcScope = `${scope}.sources[${i}]`;
+      if (!VALID_SOURCE_TYPES.has(src?.type)) {
+        err(srcScope, `type 非法（${src?.type}），须为 ${[...VALID_SOURCE_TYPES].join('/')}`);
+      }
+      for (const f of ['title', 'titleEn', 'note', 'noteEn']) {
+        if (!isNonEmptyStr(src?.[f])) err(srcScope, `缺少必填字符串字段 ${f}`);
+      }
+      if (src?.url !== undefined && (!isNonEmptyStr(src.url) || !/^https?:\/\//.test(src.url))) {
+        err(srcScope, `url 须为有效的 http/https 链接：${src?.url}`);
+      }
+      if (src?.image !== undefined) {
+        if (!isNonEmptyStr(src.image)) {
+          err(srcScope, 'image 若配置则不可为空');
+        } else if (src.image.startsWith('/')) {
+          await resolvePublicAsset(src.image, srcScope, 'image');
+        } else if (!/^https?:\/\//.test(src.image)) {
+          err(srcScope, `image 须为站内路径（以 / 开头）或 http/https 链接：${src.image}`);
+        }
+      }
+    }
+  }
+  return Object.keys(evidence).length;
+}
+
+async function validateOrphanAssets(referenced) {
+  const allowRel = ['images/3d/sky.jpg'];
+  const allowReal = new Set();
+  for (const rel of allowRel) {
+    try {
+      allowReal.add(await fs.realpath(path.join(PUBLIC_DIR, rel)));
+    } catch {
+      // ignore if absent
+    }
+  }
+
+  for (const relDir of ['models', 'images/restorations', 'images/thumbs', 'images/3d']) {
+    const dirPath = path.join(PUBLIC_DIR, relDir);
+    let entries;
+    try {
+      entries = await fs.readdir(dirPath, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const ent of entries) {
+      if (!ent.isFile() || ent.name.startsWith('.')) continue;
+      const full = path.join(dirPath, ent.name);
+      const real = await fs.realpath(full);
+      if (!referenced.has(real) && !allowReal.has(real)) {
+        err('orphan-asset', `未被数据引用的孤立资源文件：public/${relDir}/${ent.name}`);
+      }
     }
   }
 }
@@ -358,9 +549,12 @@ async function validate3dScripts() {
 }
 
 async function main() {
-  const { scenes, doneCount, ids } = await validateScenes();
+  const { scenes, doneCount } = await validateScenes();
   await validateContributors(doneCount);
-  await validateSandboxHotspots(ids);
+  validateI18nParity(scenes);
+  await validateModelHotspots(scenes);
+  const evidenceCount = await validateSceneEvidence(scenes);
+  await validateOrphanAssets(referencedPublicAssets);
   await validate3dScripts();
 
   const model3dCount = scenes.filter((s) => s.model3d).length;
@@ -369,6 +563,8 @@ async function main() {
     console.warn(`\n[validate] 提示 (${warnings.length}):`);
     for (const w of warnings) console.warn(`  ⚠ ${w}`);
   }
+
+  await writeStepSummary({ scenes, doneCount, model3dCount, evidenceCount });
 
   if (errors.length > 0) {
     console.error(`\n[validate] 校验失败，共发现 ${errors.length} 处错误：`);
@@ -381,7 +577,114 @@ async function main() {
   );
 }
 
-main().catch((e) => {
+function escapeMdInline(text) {
+  return String(text)
+    .replace(/\r?\n/g, ' ')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+async function readModelHotspotsStats() {
+  try {
+    const hotspots = await readJson('src/data/modelHotspots.json');
+    if (!hotspots || typeof hotspots !== 'object' || Array.isArray(hotspots)) {
+      return null;
+    }
+    let sceneCount = 0;
+    let pointCount = 0;
+    for (const val of Object.values(hotspots)) {
+      if (Array.isArray(val)) {
+        sceneCount++;
+        pointCount += val.length;
+      }
+    }
+    return sceneCount > 0 ? { sceneCount, pointCount } : null;
+  } catch {
+    return null;
+  }
+}
+
+async function writeStepSummary({ scenes, doneCount, model3dCount, evidenceCount = 0 }) {
+  const summaryPath = process.env.GITHUB_STEP_SUMMARY?.trim();
+  if (!summaryPath) return;
+
+  const total = scenes.length;
+  const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+  const gardenSummary = ['圆明园', '长春园', '绮春园']
+    .map((g) => {
+      const inGarden = scenes.filter((s) => s.garden === g);
+      const gDone = inGarden.filter((s) => s.status === 'done').length;
+      return `${g} ${gDone}/${inGarden.length}`;
+    })
+    .join(' · ');
+
+  const doneScenes = scenes.filter((s) => s.status === 'done');
+  const tierA = doneScenes.filter((s) => s.tier === 'A').length;
+  const tierB = doneScenes.filter((s) => s.tier === 'B').length;
+  const tierUnset = doneScenes.filter((s) => !s.tier).length;
+  const tierSummary =
+    `A 级 ${tierA} 景 · B 级 ${tierB} 景` + (tierUnset > 0 ? ` · 未分级 ${tierUnset} 景` : '');
+
+  const hotspotStats = await readModelHotspotsStats();
+
+  const lines = [
+    errors.length === 0
+      ? '### ✅ 圆明园数字复原计划 · 数据与资源校验通过'
+      : `### ❌ 圆明园数字复原计划 · 数据与资源校验未通过（${errors.length} 处错误）`,
+    '',
+    '| 指标 | 统计 |',
+    '| --- | --- |',
+    `| 复原进度 | **${doneCount} / ${total}** 景（${pct}%） |`,
+    `| 三园分布 | ${gardenSummary} |`,
+    `| 三维模型 | ${model3dCount} 景 |`,
+    `| 考据分级 | ${tierSummary} |`,
+  ];
+
+  if (hotspotStats) {
+    lines.push(`| 三维构件热点 | ${hotspotStats.sceneCount} 景 · ${hotspotStats.pointCount} 处 |`);
+  }
+  lines.push(`| 考据详情证据 | ${evidenceCount} 景 |`);
+  lines.push(`| 校验结果 | 错误 **${errors.length}** · 提示 **${warnings.length}** |`);
+
+  if (errors.length > 0) {
+    lines.push('', `#### ❌ 需修复的错误（${errors.length}）`, '');
+    for (const e of errors) lines.push(`- ${escapeMdInline(e)}`);
+  }
+
+  if (warnings.length > 0) {
+    lines.push(
+      '',
+      '<details>',
+      `<summary>⚠️ 校验提示（${warnings.length} 条，不影响通过）</summary>`,
+      '',
+    );
+    for (const w of warnings) lines.push(`- ${escapeMdInline(w)}`);
+    lines.push('', '</details>');
+  }
+
+  try {
+    await fs.appendFile(summaryPath, lines.join('\n') + '\n\n', 'utf8');
+  } catch (e) {
+    console.warn(`[validate] 写入 GITHUB_STEP_SUMMARY 失败：${e.message}`);
+  }
+}
+
+main().catch(async (e) => {
   console.error('[validate] 执行异常：', e);
+  const summaryPath = process.env.GITHUB_STEP_SUMMARY?.trim();
+  if (summaryPath) {
+    const lines = [
+      '### ❌ 圆明园数字复原计划 · 数据与资源校验执行异常',
+      '',
+      `- ${escapeMdInline(e?.message || e)}`,
+    ];
+    try {
+      await fs.appendFile(summaryPath, lines.join('\n') + '\n\n', 'utf8');
+    } catch {
+      // 忽略摘要写入失败，保留原始异常退出码
+    }
+  }
   process.exit(1);
 });

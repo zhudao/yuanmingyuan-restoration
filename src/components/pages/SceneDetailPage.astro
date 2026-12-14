@@ -100,7 +100,7 @@ const T = en
       basisFallback: 'Reconstructed from the historical references and prompt constraints listed on this page; ornament and secondary proportions are inferred where drawings are lacking.',
       viewsHeading: '3D Orthographic & Reference Views',
       promptHeading: 'Prompt & Script Source',
-      promptSummary: 'View full generation prompt',
+      promptSummary: 'View original Chinese prompt',
       techNotesSummary: 'Full 3D technical notes',
       scriptLink: '3D script source',
       metaGarden: 'Garden',
@@ -112,7 +112,7 @@ const T = en
       metaHotspots: '3D annotations',
       metaHotspotsUnit: ' items',
       openHotspots: 'Inspect in 3D →',
-      metaLicense: 'Licence',
+      metaLicense: 'License',
       mapLink: 'Locate on the three-garden map',
       all3dLink: 'Browse all 3D models',
       prevLabel: 'Previous scene',
@@ -131,7 +131,7 @@ const T = en
         copied: 'Link copied ✓',
         copyCite: 'Copy citation',
         citeCopied: 'Citation copied ✓',
-        citeText: `${scene.en} (${scene.name}) — Yuanmingyuan Digital Restoration, ${m3d?.license || 'CC BY-SA 4.0'}. Source: ${scene.refEn || scene.ref}. AI-assisted scholarly reconstruction, not archaeological survey.`,
+        citeText: `${scene.en} (${scene.name}) — Yuanmingyuan Digital Restoration, ${m3d?.license || 'CC BY-SA 4.0'}. Source: ${scene.refEn || scene.ref}. AI-assisted scholarly reconstruction, not an archaeological survey.`,
         copyFailed: 'Copy failed',
       },
     }
@@ -192,7 +192,7 @@ const T = en
       openHotspots: '进入三维查看 →',
       metaLicense: '图像许可',
       mapLink: '在三园地图中查看位置',
-      all3dLink: '查看全部三维底稿',
+      all3dLink: '查看全部三维模型',
       prevLabel: '上一景',
       nextLabel: '下一景',
       allScenes: '全部复原景观',
@@ -240,7 +240,7 @@ const T = en
 
   <section class="sd-stage-sec">
     <div class="wrap">
-      <div class="sd-toolbar">
+      <div class="sd-stage-top">
         <div class="sd-modes" role="group" aria-label={en ? 'View mode' : '查看模式'}>
           <button type="button" class="sd-mode-btn" id="sd-mode-img" aria-pressed="true">{T.modeImg}</button>
           {hasCompare && <button type="button" class="sd-mode-btn" id="sd-mode-compare" aria-pressed="false">{T.modeCompare}</button>}
@@ -249,92 +249,95 @@ const T = en
             <button type="button" class="sd-mode-btn" id="sd-hs-toggle" hidden aria-pressed="true">{T.hsHide}</button>
           )}
         </div>
-        <div class="sd-actions">
-          <a class="sd-act-btn" href={u(scene.image)} target="_blank" rel="noopener">{T.fullImg}</a>
-          <a class="sd-act-btn" href={u(scene.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlImg}</a>
-          {has3d && <a class="sd-act-btn" href={u(m3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>}
-          <button type="button" class="sd-act-btn" id="sd-copy-link">{T.copyLink}</button>
-          <button type="button" class="sd-act-btn" id="sd-copy-cite">{T.copyCite}</button>
+      </div>
+
+      <div class="sd-stage-frame">
+        <div class="sd-stage">
+          <div class="sd-img-view" id="sd-img-view">
+            <img
+              id="sd-img"
+              src={cdn(scene.image)}
+              onerror={fb(scene.image)}
+              alt={en ? `${scene.en} restoration` : `${scene.name}复原图`}
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+
+          {hasCompare && (
+            <div class="sd-compare" id="sd-compare" hidden>
+              <img
+                class="sd-cmp-base"
+                id="sd-cmp-base"
+                data-src={cdn(scene.image)}
+                data-local={u(scene.image)}
+                alt={`${sName} (${T.cmpRight})`}
+                draggable="false"
+              />
+              <img
+                class="sd-cmp-top"
+                id="sd-cmp-top"
+                data-src={cdn(m3d.hero)}
+                data-local={u(m3d.hero)}
+                alt={`${sName} (${T.cmpLeft})`}
+                draggable="false"
+              />
+              <span class="sd-cmp-tag left">{T.cmpLeft}</span>
+              <span class="sd-cmp-tag right">{T.cmpRight}</span>
+              <div class="sd-cmp-line" aria-hidden="true"></div>
+              <div
+                class="sd-cmp-handle"
+                id="sd-cmp-handle"
+                role="slider"
+                tabindex="0"
+                aria-label={T.cmpAria}
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="50"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 6 3 12 9 18" />
+                  <polyline points="15 6 21 12 15 18" />
+                </svg>
+              </div>
+            </div>
+          )}
+
+          {has3d && (
+            <div class="sd-3d-wrap" id="sd-3d-wrap" hidden>
+              <model-viewer
+                id="sd-3d"
+                loading="eager"
+                min-camera-orbit="auto auto 20m"
+                max-camera-orbit="auto auto 260m"
+                autoplay
+                camera-controls
+                auto-rotate
+                touch-action="pan-y"
+                ar
+                ar-modes="webxr scene-viewer quick-look"
+                shadow-intensity="1"
+                exposure="1"
+                alt={`${sName} · ${en ? '3D model' : '三维模型'}`}
+                data-glb={cdn(m3d.glb)}
+                data-glb-local={u(m3d.glb)}
+                data-sky={u('images/3d/sky.jpg')}
+                data-camera={m3d.camera || '195deg 62deg auto'}
+                data-target={m3d.target || ''}
+              ></model-viewer>
+              <div class="mhs-card" id="sd-mhs-card" hidden></div>
+              <p class="sd-3d-status" id="sd-3d-status" role="status" aria-live="polite" hidden></p>
+            </div>
+          )}
         </div>
       </div>
 
-      <div class="sd-stage">
-        <div class="sd-img-view" id="sd-img-view">
-          <img
-            id="sd-img"
-            src={cdn(scene.image)}
-            onerror={fb(scene.image)}
-            alt={en ? `${scene.en} restoration` : `${scene.name}复原图`}
-            fetchpriority="high"
-            decoding="async"
-          />
-        </div>
-
-        {hasCompare && (
-          <div class="sd-compare" id="sd-compare" hidden>
-            <img
-              class="sd-cmp-base"
-              id="sd-cmp-base"
-              data-src={cdn(scene.image)}
-              data-local={u(scene.image)}
-              alt={`${sName} (${T.cmpRight})`}
-              draggable="false"
-            />
-            <img
-              class="sd-cmp-top"
-              id="sd-cmp-top"
-              data-src={cdn(m3d.hero)}
-              data-local={u(m3d.hero)}
-              alt={`${sName} (${T.cmpLeft})`}
-              draggable="false"
-            />
-            <span class="sd-cmp-tag left">{T.cmpLeft}</span>
-            <span class="sd-cmp-tag right">{T.cmpRight}</span>
-            <div class="sd-cmp-line" aria-hidden="true"></div>
-            <div
-              class="sd-cmp-handle"
-              id="sd-cmp-handle"
-              role="slider"
-              tabindex="0"
-              aria-label={T.cmpAria}
-              aria-valuemin="0"
-              aria-valuemax="100"
-              aria-valuenow="50"
-            >
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="9 6 3 12 9 18" />
-                <polyline points="15 6 21 12 15 18" />
-              </svg>
-            </div>
-          </div>
-        )}
-
-        {has3d && (
-          <div class="sd-3d-wrap" id="sd-3d-wrap" hidden>
-            <model-viewer
-              id="sd-3d"
-              loading="eager"
-              min-camera-orbit="auto auto 20m"
-              max-camera-orbit="auto auto 260m"
-              autoplay
-              camera-controls
-              auto-rotate
-              touch-action="pan-y"
-              ar
-              ar-modes="webxr scene-viewer quick-look"
-              shadow-intensity="1"
-              exposure="1"
-              alt={`${sName} · ${en ? '3D massing' : '三维底稿'}`}
-              data-glb={cdn(m3d.glb)}
-              data-glb-local={u(m3d.glb)}
-              data-sky={u('images/3d/sky.jpg')}
-              data-camera={m3d.camera || '195deg 62deg auto'}
-              data-target={m3d.target || ''}
-            ></model-viewer>
-            <div class="mhs-card" id="sd-mhs-card" hidden></div>
-            <p class="sd-3d-status" id="sd-3d-status" role="status" aria-live="polite" hidden></p>
-          </div>
-        )}
+      <div class="sd-actions">
+        <a class="sd-act-btn" href={u(scene.image)} target="_blank" rel="noopener">{T.fullImg}</a>
+        <a class="sd-act-btn" href={u(scene.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlImg}</a>
+        {has3d && <a class="sd-act-btn" href={u(m3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>}
+        <button type="button" class="sd-act-btn" id="sd-copy-link">{T.copyLink}</button>
+        <button type="button" class="sd-act-btn" id="sd-copy-cite">{T.copyCite}</button>
       </div>
 
       <div class="sd-license">
@@ -426,7 +429,10 @@ const T = en
                           <span>{srcTitle}</span>
                         )}
                       </div>
-                      {src.institution && <div class="sd-src-inst">{src.institution}</div>}
+                      {(() => {
+                        const srcInst = en ? (src.institutionEn || src.institution) : src.institution;
+                        return srcInst ? <div class="sd-src-inst">{srcInst}</div> : null;
+                      })()}
                       {srcNote && <p class="sd-src-note">{srcNote}</p>}
                     </div>
                   </article>
@@ -493,7 +499,7 @@ const T = en
             <div>
               <dt>{T.metaHotspots}</dt>
               <dd>
-                {hsList.length}{T.metaHotspotsUnit}
+                {hsList.length}{en ? (hsList.length === 1 ? ' item' : ' items') : T.metaHotspotsUnit}
                 <button type="button" class="sd-inline-btn" id="sd-open-hs">{T.openHotspots}</button>
               </dd>
             </div>
@@ -751,14 +757,42 @@ const T = en
         if (!rect.width) return;
         setPos(((x - rect.left) / rect.width) * 100);
       };
+      let pendingPt = null;
       viewCmp.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
-        dragging = true;
-        viewCmp.setPointerCapture(e.pointerId);
-        updateFromX(e.clientX);
+        if (e.target === cmpHandle || cmpHandle.contains(e.target)) {
+          dragging = true;
+          pendingPt = null;
+          viewCmp.setPointerCapture(e.pointerId);
+          updateFromX(e.clientX);
+        } else {
+          pendingPt = { x: e.clientX, y: e.clientY, id: e.pointerId };
+        }
       });
-      viewCmp.addEventListener('pointermove', (e) => { if (dragging) updateFromX(e.clientX); });
-      const endDrag = () => { dragging = false; };
+      viewCmp.addEventListener('pointermove', (e) => {
+        if (dragging) {
+          updateFromX(e.clientX);
+          return;
+        }
+        if (!pendingPt || pendingPt.id !== e.pointerId) return;
+        const dx = Math.abs(e.clientX - pendingPt.x);
+        const dy = Math.abs(e.clientY - pendingPt.y);
+        if (dx > 6 && dx > dy) {
+          dragging = true;
+          pendingPt = null;
+          try { viewCmp.setPointerCapture(e.pointerId); } catch {}
+          updateFromX(e.clientX);
+        } else if (dy > 8 && dy >= dx) {
+          pendingPt = null;
+        }
+      });
+      const endDrag = (e) => {
+        if (!dragging && pendingPt && pendingPt.id === e.pointerId && e.type === 'pointerup') {
+          updateFromX(e.clientX);
+        }
+        dragging = false;
+        pendingPt = null;
+      };
       viewCmp.addEventListener('pointerup', endDrag);
       viewCmp.addEventListener('pointercancel', endDrag);
       cmpHandle.addEventListener('keydown', (e) => {

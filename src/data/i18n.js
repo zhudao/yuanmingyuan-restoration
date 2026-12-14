@@ -64,22 +64,15 @@ export const STANDARD_AUTHORS = [
       'xianfashan',
       'quyuanfenghe',
       'tiandiyijiachun',
+      'xushuilou',
+      'xianfahua',
+      'fanghe',
     ],
-  },
-  {
-    name: 'YeeBy2019',
-    url: 'https://github.com/YeeBy2019',
-    sceneIds: ['tantandangdang'],
   },
   {
     name: 'superDCF',
     url: 'https://github.com/superDCF',
     sceneIds: ['huayuanmen'],
-  },
-  {
-    name: 'panpanxu',
-    url: 'https://github.com/panpanxu',
-    sceneIds: ['jiajingmingqin'],
   },
 ];
 

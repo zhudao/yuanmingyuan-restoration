@@ -1,12 +1,14 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {
+  GARDEN_POLYS,
   PRIORITY_IDS,
   SEASONS,
   TIME_PRESETS,
   VIEW_PRESETS,
   WATER_LABELS,
   formatShichen,
+  mapXZ,
 } from './constants.js';
 import {
   computeAtmosphere,
@@ -16,6 +18,7 @@ import {
   createWaterSystem,
 } from './skyWater.js';
 import { buildScenes3D } from './architecture.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildFoliage } from './foliage.js';
 import { GARDEN_EN, CATEGORY_EN } from '../data/i18n.js';
 
@@ -124,8 +127,111 @@ export function createYuanmingyuanSandbox({
   scene.add(skyDome);
   const landscape = createLandscape(scene, SEASONS[seasonIdx]);
   const water = createWaterSystem(scene);
-  const arch = buildScenes3D(scene, scenes, claimMap);
+  const useLod = qualityMode === 'high';
+  const arch = buildScenes3D(scene, scenes, claimMap, { lod: useLod });
   const foliage = buildFoliage(scene, arch.occupied, SEASONS[seasonIdx]);
+
+  // ---- LOD 模型（Blender 底稿的轻量化版本）：已完成景按需渐进加载 ----
+  const lodState = { total: arch.lodSlots ? arch.lodSlots.length : 0, loaded: 0, failed: 0, on: useLod };
+  const lodFlatMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, metalness: 0.05 });
+  // 把 GLTF 的各材质 primitive 压成「顶点色 + 单材质」的一个 mesh（77 个模型 ~2000 draw call → 77）
+  function buildLodMesh(root) {
+    root.updateMatrixWorld(true);
+    const geos = [];
+    const col = new THREE.Color();
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      let g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+      for (const name of Object.keys(g.attributes)) {
+        if (name !== 'position' && name !== 'normal') g.deleteAttribute(name);
+      }
+      if (!g.attributes.normal) g.computeVertexNormals();
+      g.applyMatrix4(o.matrixWorld);
+      const mat = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (mat && mat.color) col.copy(mat.color);
+      else col.setHex(0x9a9a9a);
+      const count = g.attributes.position.count;
+      const colors = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        colors[i * 3] = col.r;
+        colors[i * 3 + 1] = col.g;
+        colors[i * 3 + 2] = col.b;
+      }
+      g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      geos.push(g);
+    });
+    if (!geos.length) return null;
+    const merged = mergeGeometries(geos, false);
+    if (!merged) return null;
+    const mesh = new THREE.Mesh(merged, lodFlatMat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+  function startLodLoading() {
+    if (!useLod || !arch.lodSlots || !arch.lodSlots.length) return;
+    // jsDelivr（testingcf 国内节点）与 Pages 同时取，谁先到用谁；都失败才记 failed
+    // 注意：jsDelivr 对 @main 分支有 12h 缓存（purge 也不一定立刻生效），所以这里钉死 commit sha；
+    // 重新生成 public/models-lod 后要把 LOD_SHA 改成新的 main commit sha
+    const LOD_SHA = '594216f42efd4f5478240cd2df102c8d4a7278d1';
+    const CDN_BASE = `https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@${LOD_SHA}/public/models-lod/`;
+    import('three/addons/loaders/GLTFLoader.js')
+      .then(({ GLTFLoader }) => {
+        const loader = new GLTFLoader();
+        const base = String((import.meta.env && import.meta.env.BASE_URL) || '/').replace(/\/?$/, '/');
+        const queue = arch.lodSlots.slice();
+        const MAX = 12;
+        const TARGET_SIZE = 3.0; // 归一化后「结构带」水平最大边 = 1.0 的世界尺寸
+        let active = 0;
+        const pump = () => {
+          while (active < MAX && queue.length) {
+            const slot = queue.shift();
+            active += 1;
+            Promise.any([
+              fetch(CDN_BASE + slot.id + '.glb').then((r) => {
+                if (!r.ok) throw new Error('cdn ' + r.status);
+                return r.arrayBuffer();
+              }),
+              fetch(base + 'models-lod/' + slot.id + '.glb').then((r) => {
+                if (!r.ok) throw new Error('pages ' + r.status);
+                return r.arrayBuffer();
+              }),
+            ])
+              .then((buf) => {
+                loader.parse(
+                  buf,
+                  '',
+                  (gltf) => {
+                    active -= 1;
+                    const mesh = buildLodMesh(gltf.scene);
+                    if (mesh) {
+                      mesh.name = `lod_${slot.id}`;
+                      mesh.position.set(slot.x, slot.y + 0.02, slot.z);
+                      mesh.scale.setScalar(TARGET_SIZE);
+                      arch.lodGroup.add(mesh);
+                    }
+                    lodState.loaded += 1;
+                    pump();
+                  },
+                  () => {
+                    active -= 1;
+                    lodState.failed += 1;
+                    pump();
+                  },
+                );
+              })
+              .catch(() => {
+                active -= 1;
+                lodState.failed += 1;
+                pump();
+              });
+          }
+        };
+        pump();
+      })
+      .catch(() => {});
+  }
+  startLodLoading();
   const introClouds = createIntroClouds(scene);
 
   // Quality application
@@ -190,6 +296,7 @@ export function createYuanmingyuanSandbox({
 
   // Camera flight
   let flight = null;
+  let gardenTour = null;
   function flyTo(posArr, targetArr, durationMs = 1150, targetHour = null) {
     if (reducedMotion || durationMs <= 0) {
       flight = null;
@@ -214,6 +321,7 @@ export function createYuanmingyuanSandbox({
   // Cancel flight & autoTour on manual pointer drag / wheel
   const onUserControlStart = () => {
     flight = null;
+    if (gardenTour) stopGardenTour();
     if (autoTour) {
       autoTour = false;
       syncToggleUI();
@@ -268,6 +376,17 @@ export function createYuanmingyuanSandbox({
   sealBox.append(seal, titleWrap);
   hud.append(sealBox);
 
+  // 三园穿越 (garden-crossing tour) progress bar
+  const tourBar = el('div', 'sb-tourbar');
+  tourBar.hidden = true;
+  tourBar.setAttribute('role', 'status');
+  const tourBarTag = el('span', 'sb-tour-tag', en ? 'TOUR' : '穿越');
+  const tourBarText = el('span', 'sb-tour-text');
+  const tourBarExit = el('button', 'sb-tour-exit', en ? 'Exit' : '退出');
+  tourBarExit.type = 'button';
+  tourBar.append(tourBarTag, tourBarText, tourBarExit);
+  hud.append(tourBar);
+
   // Top-right compass + max/poster quick buttons
   const topRight = el('div', 'sb-topright');
   topRight.setAttribute('role', 'group');
@@ -278,6 +397,7 @@ export function createYuanmingyuanSandbox({
   compassBtn.setAttribute('aria-label', compassBtn.title);
   compassBtn.innerHTML = `<span class="sb-compass-ring"><i class="sb-compass-needle"></i><span class="sb-compass-n">${en ? 'N' : '北'}</span></span>`;
   compassBtn.addEventListener('click', () => {
+    if (gardenTour) stopGardenTour();
     const dist = camera.position.distanceTo(controls.target);
     const dir = camera.position.clone().sub(controls.target);
     const polar = Math.acos(THREE.MathUtils.clamp(dir.y / Math.max(0.01, dist), -1, 1));
@@ -313,6 +433,7 @@ export function createYuanmingyuanSandbox({
       btn.type = 'button';
       btn.dataset.preset = p.id;
       btn.addEventListener('click', () => {
+        if (gardenTour) stopGardenTour();
         activePresetId = p.id;
         if (autoTour) {
           autoTour = false;
@@ -501,6 +622,8 @@ export function createYuanmingyuanSandbox({
     arch.setShowOpenPlinths(showOpen);
     syncToggleUI();
   });
+  // 77/77 全部完成后没有「待复原」基座：隐藏这个开关
+  if (!scenes.some((s) => s.status === 'open')) openBtn.hidden = true;
   const boatsBtn = mkToggle('画舫', 'Boats', showBoats, () => {
     showBoats = !showBoats;
     arch.setShowBoats(showBoats);
@@ -554,6 +677,146 @@ export function createYuanmingyuanSandbox({
   controlsBox.append(row1, row2);
   hud.append(controlsBox, unhideBtn);
 
+  // ---- 三园穿越 (cross the three gardens, garden by garden) ----
+  const TOUR_GARDENS = [
+    {
+      key: '圆明园', zh: '圆明园', en: 'Yuanmingyuan', poly: 0,
+      scenes: ['zhengdaguangming', 'jiuzhou', 'tianrantuhua', 'wanfang', 'pengdao', 'anyougong'],
+    },
+    {
+      key: '长春园', zh: '长春园', en: 'Changchun', poly: 1,
+      scenes: ['xieqiqu', 'haiyantang', 'dashuifa', 'yuanyingguan', 'haiyuekaijin'],
+    },
+    {
+      key: '绮春园', zh: '绮春园', en: 'Qichun', poly: 2,
+      scenes: ['fuchuntang', 'tiandiyijiachun', 'zhanshiyinglv', 'zhengjuesi'],
+    },
+  ];
+
+  function tourStops(kind) {
+    const groups = kind === 'all' ? TOUR_GARDENS : TOUR_GARDENS.filter((g) => g.key === kind);
+    const out = [];
+    if (kind === 'all') {
+      out.push({ kind: 'overview', zh: '三园全景', en: 'Three Gardens overview', pos: [2, 62, 86], target: [0, 0.5, -2], dwell: 2000 });
+    }
+    for (const g of groups) {
+      const poly = GARDEN_POLYS[g.poly] || [];
+      const xs = poly.map((p) => p[0]);
+      const zs = poly.map((p) => p[1]);
+      const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+      const cz = (Math.min(...zs) + Math.max(...zs)) / 2;
+      const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs));
+      out.push({
+        kind: 'garden', zh: g.zh, en: g.en,
+        pos: [cx, Math.max(28, span * 1.02), cz + span * 0.86],
+        target: [cx, 1, cz], dwell: 1700,
+      });
+      g.scenes.forEach((sid, i) => {
+        const s = byId[sid];
+        if (!s) return;
+        const { x, z } = mapXZ(s.x, s.y);
+        const ang = 0.55 + i * 1.17 + g.poly * 0.69;
+        const dist = 15 + (i % 3) * 2.6;
+        const h = 8.4 + (i % 3) * 1.7;
+        out.push({
+          kind: 'scene', zh: s.name, en: s.en, sid: s.id,
+          pos: [x + Math.cos(ang) * dist, h, z + Math.sin(ang) * dist],
+          target: [x, 1.4, z], dwell: 2000,
+        });
+      });
+    }
+    return out;
+  }
+
+  function runTourStep() {
+    if (!gardenTour) return;
+    const st = gardenTour.stops[gardenTour.idx];
+    const total = gardenTour.stops.length;
+    tourBar.hidden = false;
+    hud.classList.add('is-touring');
+    tourBarTag.textContent = gardenTour.title;
+    tourBarText.textContent = `${gardenTour.idx + 1} / ${total} · ${en ? st.en : st.zh}`;
+    flyTo(st.pos, st.target, reducedMotion ? 0 : 2500, null);
+    announce((en ? st.en : st.zh) + (en ? '' : ' · ') + `${gardenTour.idx + 1}/${total}`);
+    gardenTour.timer = setTimeout(() => {
+      if (!gardenTour) return;
+      gardenTour.idx += 1;
+      if (gardenTour.idx >= gardenTour.stops.length) {
+        stopGardenTour();
+        announce(en ? 'Garden tour finished' : '三园穿越结束');
+        return;
+      }
+      runTourStep();
+    }, reducedMotion ? 800 : 2500 + st.dwell);
+  }
+
+  function startGardenTour(kind) {
+    stopGardenTour();
+    if (autoTour) {
+      autoTour = false;
+      syncToggleUI();
+    }
+    const stops = tourStops(kind);
+    if (!stops.length) return;
+    const title = kind === 'all'
+      ? (en ? 'Three gardens tour' : '三园穿越')
+      : (en ? TOUR_GARDENS.find((g) => g.key === kind)?.en || kind : kind);
+    gardenTour = { kind, stops, idx: 0, timer: 0, title };
+    runTourStep();
+    syncTourUI();
+  }
+
+  function stopGardenTour() {
+    if (!gardenTour) return;
+    clearTimeout(gardenTour.timer);
+    gardenTour = null;
+    tourBar.hidden = true;
+    hud.classList.remove('is-touring');
+    flight = null;
+    syncTourUI();
+  }
+
+  tourBarExit.addEventListener('click', (e) => {
+    e.stopPropagation();
+    stopGardenTour();
+    announce(en ? 'Tour stopped' : '已退出穿越');
+  });
+
+  const tourRow = el('div', 'sb-tour-row');
+  tourRow.setAttribute('role', 'group');
+  tourRow.setAttribute('aria-label', en ? 'Garden-crossing tours' : '三园穿越');
+  const tourBtns = [];
+  const mkTourBtn = (kind, label) => {
+    const b = el('button', 'sb-preset-btn sb-tour-btn', label);
+    b.type = 'button';
+    b.dataset.tour = kind;
+    b.addEventListener('click', () => {
+      if (gardenTour && gardenTour.kind === kind) {
+        stopGardenTour();
+        announce(en ? 'Tour stopped' : '已退出穿越');
+      } else {
+        startGardenTour(kind);
+      }
+    });
+    tourBtns.push({ kind, btn: b });
+    return b;
+  };
+  tourRow.append(
+    mkTourBtn('all', en ? 'Tour: three gardens' : '三园穿越'),
+    mkTourBtn('圆明园', en ? 'Yuanmingyuan' : '穿越圆明园'),
+    mkTourBtn('长春园', en ? 'Changchun' : '穿越长春园'),
+    mkTourBtn('绮春园', en ? 'Qichun' : '穿越绮春园'),
+  );
+  hud.append(tourRow);
+
+  function syncTourUI() {
+    for (const { kind, btn } of tourBtns) {
+      const on = Boolean(gardenTour && gardenTour.kind === kind);
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    }
+  }
+
   function syncPresetUI() {
     for (const [id, b] of Object.entries(presetBtns)) {
       const active = id === activePresetId;
@@ -586,7 +849,7 @@ export function createYuanmingyuanSandbox({
     const cr = container.getBoundingClientRect();
     if (!cr.width || !cr.height) return;
     const controlsList = hud.querySelectorAll(
-      '.sb-top-btn,.sb-compass,.sb-preset-btn,.sb-arc-svg,.sb-time-btn,.sb-toggle,.sb-ctrl-text,.sb-shichen',
+      '.sb-top-btn,.sb-compass,.sb-preset-btn,.sb-arc-svg,.sb-time-btn,.sb-toggle,.sb-ctrl-text,.sb-shichen,.sb-tour-btn,.sb-tourbar',
     );
     const next = [];
     for (const node of controlsList) {
@@ -711,6 +974,8 @@ export function createYuanmingyuanSandbox({
   const claimTitle = el('h4', 'sb-claim-title');
   const claimMeta = el('div', 'sb-claim-meta');
   const claimRef = el('p', 'sb-claim-ref');
+  const claimNote = el('p', 'sb-claim-note');
+  claimNote.hidden = true;
   const claimActions = el('div', 'sb-claim-actions');
   const claimLink = el('a', 'sb-claim-cta');
   claimLink.target = '_blank';
@@ -718,7 +983,7 @@ export function createYuanmingyuanSandbox({
   const claimDetailBtn = el('button', 'sb-claim-more', en ? 'View details →' : '查看详情 →');
   claimDetailBtn.type = 'button';
   claimActions.append(claimLink, claimDetailBtn);
-  claimCard.append(claimTop, claimTitle, claimMeta, claimRef, claimActions);
+  claimCard.append(claimTop, claimTitle, claimMeta, claimRef, claimNote, claimActions);
   hud.append(claimCard);
 
   function updateClaimCard(s) {
@@ -738,6 +1003,9 @@ export function createYuanmingyuanSandbox({
     claimTitle.textContent = sceneTitle;
     claimMeta.textContent = `${gName} · ${cName}`;
     claimRef.textContent = (en ? s.refEn || s.ref : s.ref) || '';
+    const noteText = (en ? s.sameSiteNoteEn || s.sameSiteNote : s.sameSiteNote) || '';
+    claimNote.textContent = noteText;
+    claimNote.hidden = !noteText;
     if (claim) {
       claimLink.href = claim.url;
       claimLink.textContent = en ? `Claim Issue #${claim.issue} ↗` : `查看认领 Issue #${claim.issue} ↗`;
@@ -769,6 +1037,10 @@ export function createYuanmingyuanSandbox({
       if (autoTour) flight = null;
       syncToggleUI();
       announce(autoTour ? (en ? 'Tour started' : '已开启自动巡游') : (en ? 'Tour paused' : '已暂停巡游'));
+    } else if (e.key === 'Escape' && gardenTour) {
+      e.stopPropagation();
+      stopGardenTour();
+      announce(en ? 'Tour stopped' : '已退出穿越');
     } else if (e.key === 'Escape' && !claimCard.hidden) {
       e.stopPropagation();
       claimCard.hidden = true;
@@ -827,6 +1099,7 @@ export function createYuanmingyuanSandbox({
 
   function selectSceneInternal(id, { fly = true, notify = true } = {}) {
     if (!byId[id]) return;
+    if ((fly || notify) && gardenTour) stopGardenTour();
     selectedSceneId = id;
     if (autoTour) {
       autoTour = false;
@@ -1037,6 +1310,9 @@ export function createYuanmingyuanSandbox({
     reducedMotion,
     viewportW: stageW,
     viewportH: stageH,
+    tour: gardenTour ? gardenTour.kind : null,
+    tourStep: gardenTour ? gardenTour.idx : null,
+    lod: lodState.on ? `${lodState.loaded}/${lodState.total}` : 'off',
     drawCalls: renderer.info.render.calls,
     triangles: renderer.info.render.triangles,
     heapMB: performance.memory
@@ -1131,12 +1407,16 @@ export function createYuanmingyuanSandbox({
       requestAnimationFrame(refreshHudRects);
     },
     getStats,
+    startTour: startGardenTour,
+    stopTour: stopGardenTour,
     resetView() {
+      if (gardenTour) stopGardenTour();
       activePresetId = 'overview';
       syncPresetUI();
       flyTo([2, 62, 86], [0, 0.5, -2], 950);
     },
     dispose() {
+      stopGardenTour();
       disposed = true;
       cancelAnimationFrame(rafId);
       ro.disconnect();

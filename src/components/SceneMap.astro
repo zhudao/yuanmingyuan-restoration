@@ -17,6 +17,7 @@ const openUnclaimed = open.filter((s) => !claimedIds.has(s.id));
 const claimedOpen = open.filter((s) => claimedIds.has(s.id));
 const total = scenes.scenes.length;
 const pct = Math.round((done.length / total) * 100);
+const complete = open.length === 0;
 const PLAN_POS = {
   xieqiqu: [12.0, 64.0], yangquelong: [13.5, 59.2], wanhuazhen: [10.0, 49.2],
   fangwaiguan: [21.5, 54.5], wuzhuting: [24.5, 59.5], haiyantang: [39.0, 55.2],
@@ -32,13 +33,15 @@ const L = en ? {
   backPoster: 'Aerial poster', resetCam: 'Reset angle', view3d: 'Open 3D model →',
   maximize: 'Maximize', exitMax: 'Exit full view (Esc)',
   sandboxControls: 'Drag to orbit · Right-drag to pan · Scroll to zoom · Click pins or buildings for details',
-  sandboxAttrib: `3D world: real-time Three.js topography, distant West Hills, animated water, seasonal foliage, and 24-hour sun/lantern lighting driven directly by scenes.json. ${done.length} restored scenes appear as colored miniatures with night lanterns; ${open.length} open sites appear as recessed puzzle plinths. Aerial poster painted over the 3D layout — not an aerial survey.`,
-  pick: 'Pick a scene', pickBody: 'Solid dots are restored, translucent dots are claimed, hollow dots await a contributor. Select one to see its sources and notes.',
+  sandboxAttrib: `3D world: real-time Three.js topography, distant West Hills, animated water, seasonal foliage, and 24-hour sun/lantern lighting driven directly by scenes.json. ${done.length} restored scenes appear as lightweight Blender-derived 3D models with place labels and night lanterns${complete ? ' — all scenes are restored' : `; ${open.length} open sites appear as recessed puzzle plinths`}. Aerial poster painted over the 3D layout — not an aerial survey.`,
+  pick: 'Pick a scene', pickBody: complete ? 'All 77 scenes are restored — select any dot to see its sources, 3D model and notes.' : 'Solid dots are restored, translucent dots are claimed, hollow dots await a contributor. Select one to see its sources and notes.',
   progress: 'PROGRESS', basis: 'Basis', model: 'Model', view: 'View details', download: 'Download image', revise: 'Suggest revision',
   claimBody: 'Not yet restored. Use the sources above with any AI image tool, then submit it here.',
   claim: 'Claim this scene', claimIssue: 'Claim issue', claimedNote: 'Already claimed — follow the issue for progress.',
   attrib: 'Plan © Maximilian Dörrbecker / Wikimedia Commons · CC BY-SA 2.5',
   toClaim: 'To claim',
+  sameSiteTag: 'Same-site note',
+  viewPaired: 'View paired scene →',
   promptLabel: 'View original Chinese prompt',
 } : {
   restored: '已复原', open: '待认领', claimed: '认领中', hint: '点击查看依据',
@@ -50,13 +53,15 @@ const L = en ? {
   backPoster: '返回鸟瞰海报', resetCam: '重置视角', view3d: '查看单体 3D →',
   maximize: '全屏最大化', exitMax: '退出全屏 (Esc)',
   sandboxControls: '左键拖拽旋转 · 右键拖拽平移 · 滚轮缩放 · 点击竖排地标或建筑查看景点',
-  sandboxAttrib: `三维全景沙盘：基于 Three.js 实时构建圆明三园水系格局、京西西山、动态水波、四季林木与昼夜宫灯光影（由 scenes.json 实时驱动）；${done.length} 处已复原景为琉璃微缩建筑与竖排地标，${open.length} 处待认领景为素白拼图基座；鸟瞰海报据同构三维底模精绘，非实测航拍。`,
-  pick: '从地图上选一景', pickBody: '实心圆为已复原，半透明为认领中，空心为待认领。选中后可查看参照文献与复原说明。',
+  sandboxAttrib: `三维全景沙盘：基于 Three.js 实时构建圆明三园水系格局、京西西山、动态水波、四季林木与昼夜宫灯光影（由 scenes.json 实时驱动）；${done.length} 处已复原景为 Blender 底稿轻量化三维模型与竖排地标（流畅档回退为微缩建筑）${complete ? '（全园已复原完成）' : `，${open.length} 处待认领景为素白拼图基座`}；鸟瞰海报据同构三维底模精绘，非实测航拍。`,
+  pick: '从地图上选一景', pickBody: complete ? '77 景已全部复原——点选任意圆点，查看参照文献、三维模型与复原说明。' : '实心圆为已复原，半透明为认领中，空心为待认领。选中后可查看参照文献与复原说明。',
   progress: '复原进度', basis: '依据', model: '模型', view: '查看详情', download: '下载原图', revise: '提出修订',
   claimBody: '这项复原尚未完成。可依据上述文献，用任意 AI 图像工具完成，再提交到本站。',
   claim: '认领这个景点', claimIssue: '认领 Issue', claimedNote: '这一景已有认领，进度见 Issue。',
   attrib: '平面图 © Maximilian Dörrbecker / Wikimedia Commons · CC BY-SA 2.5 · 编号与景点对应',
   toClaim: '待认领',
+  sameSiteTag: '同址对照提示',
+  viewPaired: '查看同址对照 →',
   promptLabel: '查看完整生成提示词',
 };
 ---
@@ -64,8 +69,8 @@ const L = en ? {
   <div>
     <div class="legend">
       <span><i></i>{L.restored} {done.length}</span>
-      <span><i class="open"></i>{L.open} {openUnclaimed.length}</span>
-      <span><i class="claimed"></i>{L.claimed} {claimedOpen.length}</span>
+      {openUnclaimed.length > 0 && <span><i class="open"></i>{L.open} {openUnclaimed.length}</span>}
+      {claimedOpen.length > 0 && <span><i class="claimed"></i>{L.claimed} {claimedOpen.length}</span>}
       <span>{L.hint}</span>
       <span class="viewtoggle" role="group" aria-label={en ? 'Map view' : '地图视图'}>
         <button class="vt" data-view="overview" aria-pressed="true">{L.overview}</button>
@@ -170,6 +175,11 @@ const L = en ? {
     const tierBadge = ti
       ? ` <a class="tier-pill tier-${esc(s.tier.toLowerCase())}" href="${esc(L.tierHref)}" title="${esc(ti.desc)}">${esc(ti.short)}</a>`
       : '';
+    const sameNote = EN ? (s.sameSiteNoteEn || s.sameSiteNote) : s.sameSiteNote;
+    const paired = s.sameSiteId ? byId[s.sameSiteId] : null;
+    const pairedHref = paired
+      ? (paired.status === 'done' ? asset(EN ? `/en/gallery/${paired.id}/` : `/gallery/${paired.id}/`) : `#${encodeURIComponent(paired.id)}`)
+      : '';
     panel.innerHTML = `
       <div class="progress"><span>${esc(gardenName(s.garden))}</span><span>${doneCount}/${scenes.length} · ${pct}%</span></div>
       <div class="bar" style="margin:12px 0 18px"><i style="width:${pct}%"></i></div>
@@ -177,6 +187,7 @@ const L = en ? {
       <h3>${esc(name(s))}</h3>
       <div class="sub">${esc(catName(s.category))}${s.status === 'open' ? ' · ' + (claim ? L.claimed : L.toClaim) : ''}${tierBadge}</div>
       <div class="kv"><b>${L.basis}</b>　${esc(EN ? (s.refEn || s.ref) : s.ref)}</div>
+      ${sameNote ? `<div class="panel-samesite"><strong>${esc(L.sameSiteTag)}</strong><span>${esc(sameNote)}</span>${paired ? `<a href="${pairedHref}">${esc(L.viewPaired)} (${esc(name(paired))})</a>` : ''}</div>` : ''}
       ${s.status === 'done' ? `
         <div class="kv"><b>${L.model}</b>　${esc(EN ? (s.modelEn || s.model) : s.model)}</div>
         ${s.prompt ? `<details class="panel-prompt"><summary>${L.promptLabel}</summary><p>${esc(s.prompt)}</p></details>` : ''}
@@ -219,6 +230,9 @@ const L = en ? {
   const vts = document.querySelectorAll('.vt');
   let sandboxCtrl = null;
   let sbLoaded = false;
+  // 预取三维引擎（切到“三维沙盘”页签或空闲时预热，点按钮时可秒开）
+  let enginePromise = null;
+  const loadEngine = () => (enginePromise || (enginePromise = import('../sandbox3d/engine.js')));
 
   function setView(v) {
     if (v !== 'sandbox' && root.classList.contains('is-max')) setMaximized(false);
@@ -226,6 +240,7 @@ const L = en ? {
     planview.hidden = v !== 'plan';
     overview.hidden = v !== 'overview';
     sandboxview.hidden = v !== 'sandbox';
+    if (v === 'sandbox' && !sbLoaded) loadEngine().catch(() => {});
     if (sandboxCtrl) {
       if (v === 'sandbox' && sbStage.classList.contains('loaded')) sandboxCtrl.resume();
       else sandboxCtrl.pause();
@@ -272,6 +287,13 @@ const L = en ? {
     sbHint.hidden = false;
   }
 
+  // 空闲时预取三维引擎模块（Three.js 约 600 KB）：弱设备/省流模式下不预取
+  if (!isWeakDevice) {
+    const warmEngine = () => { loadEngine().catch(() => {}); };
+    if ('requestIdleCallback' in window) requestIdleCallback(warmEngine, { timeout: 5000 });
+    else setTimeout(warmEngine, 3000);
+  }
+
   const setMaximized = (on) => {
     root.classList.toggle('is-max', on);
     document.body.classList.toggle('sb-noscroll', on);
@@ -309,7 +331,7 @@ const L = en ? {
     sbLoad.textContent = L.loading3d;
     const loadStartMs = performance.now();
     try {
-      const { createYuanmingyuanSandbox } = await import('../sandbox3d/engine.js');
+      const { createYuanmingyuanSandbox } = await loadEngine();
       sandboxCtrl = createYuanmingyuanSandbox({
         container: sbStage,
         scenes,

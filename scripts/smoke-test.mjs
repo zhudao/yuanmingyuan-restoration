@@ -216,6 +216,7 @@ function auditEnglishHtml(distDir) {
     const metaList = html.match(/<dl class="sd-meta-list"[\s\S]*?<\/dl>/)?.[0] || '';
     const srcInsts = [...html.matchAll(/<div class="sd-src-inst"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
     const srcQuotes = [...html.matchAll(/<figure class="sd-src-quote"[^>]*>([\s\S]*?)<\/figure>/g)].map((m) => m[1]);
+    const sameSites = [...html.matchAll(/<div class="sd-samesite-box"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
     if (!metaDesc || CJK.test(metaDesc)) failures.push(`${d.name} meta[name=description]`);
     if (!ogDesc || CJK.test(ogDesc)) failures.push(`${d.name} meta[property=og:description]`);
     if (!metaList || CJK.test(metaList)) failures.push(`${d.name} .sd-meta-list`);
@@ -225,17 +226,24 @@ function auditEnglishHtml(distDir) {
     srcQuotes.forEach((v, i) => {
       if (CJK.test(v)) failures.push(`${d.name} .sd-src-quote[${i}]`);
     });
+    sameSites.forEach((v, i) => {
+      if (CJK.test(v)) failures.push(`${d.name} .sd-samesite-box[${i}]`);
+    });
   }
 
   const galleryHtml = fsSync.readFileSync(path.join(distDir, 'en', 'gallery', 'index.html'), 'utf8');
   const galleryRefs = [...galleryHtml.matchAll(/<div class="ref"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
   const galleryModels = [...galleryHtml.matchAll(/<div class="model"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+  const gallerySameNotes = [...galleryHtml.matchAll(/<div class="samesite-note"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
   assert(galleryModels.length > 0, 'dist/en/gallery/index.html 缺少 .model 节点');
   galleryRefs.forEach((v, i) => {
     if (CJK.test(v)) failures.push(`/en/gallery/ .ref[${i}]`);
   });
   galleryModels.forEach((v, i) => {
     if (CJK.test(v)) failures.push(`/en/gallery/ .model[${i}]`);
+  });
+  gallerySameNotes.forEach((v, i) => {
+    if (CJK.test(v)) failures.push(`/en/gallery/ .samesite-note[${i}]`);
   });
 
   const d3Html = fsSync.readFileSync(path.join(distDir, 'en', '3d', 'index.html'), 'utf8');
@@ -251,9 +259,13 @@ function auditEnglishHtml(distDir) {
 
   const contribHtml = fsSync.readFileSync(path.join(distDir, 'en', 'contribute', 'index.html'), 'utf8');
   const contribRoles = [...contribHtml.matchAll(/<span class="r"[^>]*>([\s\S]*?)<\/span>/g)].map((m) => m[1]);
+  const contribSameSites = [...contribHtml.matchAll(/<div class="claim-samesite"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
   assert(contribRoles.length > 0, 'dist/en/contribute/index.html 缺少 .r 节点');
   contribRoles.forEach((v, i) => {
     if (CJK.test(v)) failures.push(`/en/contribute/ .r[${i}]`);
+  });
+  contribSameSites.forEach((v, i) => {
+    if (CJK.test(v)) failures.push(`/en/contribute/ .claim-samesite[${i}]`);
   });
 
   assert(failures.length === 0, `英文产物混入中文字符: ${failures.slice(0, 8).join(', ')}`);
@@ -353,6 +365,28 @@ async function main() {
     }
     record('核心页面路由（9 路）', true, `HTTP 200 · 0 横向溢出`);
 
+    // 1b. Theme toggle + ambient audio controls
+    await deskPage.evaluate(() => { try { localStorage.removeItem('ymy-theme'); } catch (e) {} });
+    await deskPage.goto(`${origin}${BASE_PATH}/?t=smoke`, { waitUntil: 'load' });
+    const themeBtn = deskPage.locator('.theme-toggle').first();
+    await themeBtn.click();
+    assert(
+      (await deskPage.evaluate(() => document.documentElement.getAttribute('data-theme'))) === 'dark',
+      '主题按钮未能切到深色',
+    );
+    await themeBtn.click();
+    assert(
+      (await deskPage.evaluate(() => document.documentElement.getAttribute('data-theme'))) !== 'dark',
+      '主题按钮未能切回浅色',
+    );
+    assert((await deskPage.locator('#bgm').count()) === 1, '缺少背景音 audio 元素');
+    assert((await deskPage.locator('.audio-toggle').count()) >= 1, '缺少背景音开关');
+    assert(
+      ((await deskPage.locator('#bgm').getAttribute('src')) || '').includes('audio/'),
+      '背景音 audio 的 src 不正确',
+    );
+    record('深浅色主题切换 + 背景音控件', true, 'data-theme 切换正常 · #bgm 与 .audio-toggle 存在');
+
     // 2. Desktop 3D sandbox smoke check (1440x900)
     await deskPage.goto(`${origin}${BASE_PATH}/#sandbox`, { waitUntil: 'networkidle' });
     const loadBtn = deskPage.locator('#sandbox-load');
@@ -387,6 +421,14 @@ async function main() {
     const tourPressed = await deskPage.locator('.sb-toggle', { hasText: '暂停巡游' }).getAttribute('aria-pressed');
     assert(tourPressed === 'true', 'P 键未切换到暂停巡游');
     await deskPage.keyboard.press('p');
+
+    // 三园穿越（garden-crossing tour）
+    await deskPage.locator('.sb-tour-btn[data-tour="all"]').click();
+    await deskPage.locator('.sb-tourbar:not([hidden])').waitFor({ state: 'visible', timeout: 4000 });
+    const tourText = (await deskPage.locator('.sb-tour-text').textContent()) || '';
+    assert(/\d+\s*\/\s*\d+/.test(tourText), `三园穿越进度文案异常：${tourText}`);
+    await deskPage.locator('.sb-tour-exit').click();
+    assert(await deskPage.locator('.sb-tourbar').isHidden(), '退出穿越后进度条应隐藏');
 
     if (openScenes.length > 0) {
       const openPinId = await deskPage.evaluate(() => {
@@ -476,41 +518,19 @@ async function main() {
     await deskPage.locator('#sd-3d-wrap').waitFor({ state: 'visible', timeout: 5000 });
     record('单景详情页（考据/引述/灯箱/3D）', true, `引述 ${quoteCount} 条 · 灯箱加载正常 · 卷帘 ${cmpBefore}%→${cmpAfter}% · #sd-3d-wrap 可见`);
 
-    // 2d. Contribute claim workbench (/contribute/)
+    // 2d. Contribute page — completion state (/contribute/)
     await deskPage.goto(`${origin}${BASE_PATH}/contribute/`, { waitUntil: 'load' });
-    const openRows = await deskPage.locator('#claim-list .row').count();
-    assert(openRows === expectedAvailableCount, `待认领工作台应有 ${expectedAvailableCount} 行，实际 ${openRows}`);
-    await deskPage.locator('.claim-chip[data-garden="长春园"]').click();
-    const ccCount = await deskPage.locator('#claim-list .row:not([hidden])').count();
-    assert(ccCount === changchunAvailableCount, `长春园待认领应为 ${changchunAvailableCount} 景，实际 ${ccCount}`);
-    await deskPage.locator('.claim-chip[data-garden="all"]').click();
-    const searchKeyword = availableOpenScenes.some((s) =>
-      `${s.name} ${s.en} ${s.garden} ${s.category} ${s.ref} ${s.refEn || ''}`.includes('书院'),
-    )
-      ? '书院'
-      : availableOpenScenes[0]?.name || '';
-    const expectedSearchCount = searchKeyword
-      ? availableOpenScenes.filter((s) =>
-          `${s.name} ${s.en} ${s.garden} ${s.category} ${s.ref} ${s.refEn || ''}`
-            .toLowerCase()
-            .includes(searchKeyword.toLowerCase()),
-        ).length
-      : 0;
-    await deskPage.locator('#claim-search').fill(searchKeyword);
-    const studyCount = await deskPage.locator('#claim-list .row:not([hidden])').count();
+    assert(await deskPage.locator('.complete-banner').first().isVisible(), '共建页应显示竣工横幅');
+    assert((await deskPage.locator('#claim-list').count()) === 0, '竣工态不应再渲染待认领清单');
+    const wallRows = await deskPage.locator('.claim-list .row').count();
+    assert(wallRows >= 4, `贡献者墙应至少 4 行，实际 ${wallRows}`);
+    const fixLinks = await deskPage.locator('.fix-links a').count();
+    assert(fixLinks >= 3, `竣工态应提供 3 个修订入口，实际 ${fixLinks}`);
     assert(
-      studyCount === expectedSearchCount,
-      `搜索「${searchKeyword}」应匹配 ${expectedSearchCount} 景，实际 ${studyCount}`,
+      (await deskPage.locator('.fix-links a[href*="revise-scene"]').count()) === 1,
+      '竣工态应提供考据修订入口',
     );
-    await deskPage.locator('#claim-search').fill('zzzz_nomatch');
-    assert(await deskPage.locator('#claim-empty').isVisible(), '无匹配关键词时应显示空状态提示');
-    const helperHref = await deskPage.locator('#claim-list .row .claim-helpers a').first().getAttribute('href');
-    assert(Boolean(helperHref && helperHref.includes('#')), '待认领行缺少沙盘定位链接');
-    record(
-      '待认领工作台（/contribute/）',
-      true,
-      `${expectedAvailableCount} 景 · 长春园 ${ccCount} · 搜「${searchKeyword}」${studyCount} · 空状态正常`,
-    );
+    record('共建页（竣工态）', true, `竣工横幅可见 · 3 个修订入口 · 贡献者墙 ${wallRows} 行`);
 
     // 2e. 3D massing page (/3d/)
     await deskPage.goto(`${origin}${BASE_PATH}/3d/`, { waitUntil: 'load' });

@@ -518,19 +518,28 @@ async function main() {
     await deskPage.locator('#sd-3d-wrap').waitFor({ state: 'visible', timeout: 5000 });
     record('单景详情页（考据/引述/灯箱/3D）', true, `引述 ${quoteCount} 条 · 灯箱加载正常 · 卷帘 ${cmpBefore}%→${cmpAfter}% · #sd-3d-wrap 可见`);
 
-    // 2d. Contribute page — completion state (/contribute/)
+    // 2d. Contribute page — pending scenes or completion state (/contribute/)
     await deskPage.goto(`${origin}${BASE_PATH}/contribute/`, { waitUntil: 'load' });
-    assert(await deskPage.locator('.complete-banner').first().isVisible(), '共建页应显示竣工横幅');
-    assert((await deskPage.locator('#claim-list').count()) === 0, '竣工态不应再渲染待认领清单');
-    const wallRows = await deskPage.locator('.claim-list .row').count();
-    assert(wallRows >= 4, `贡献者墙应至少 4 行，实际 ${wallRows}`);
-    const fixLinks = await deskPage.locator('.fix-links a').count();
-    assert(fixLinks >= 3, `竣工态应提供 3 个修订入口，实际 ${fixLinks}`);
-    assert(
-      (await deskPage.locator('.fix-links a[href*="revise-scene"]').count()) === 1,
-      '竣工态应提供考据修订入口',
-    );
-    record('共建页（竣工态）', true, `竣工横幅可见 · 3 个修订入口 · 贡献者墙 ${wallRows} 行`);
+    if (expectedAvailableCount > 0) {
+      assert((await deskPage.locator('.complete-banner').count()) === 0, '仍有待修复景点时不应显示竣工横幅');
+      const claimRows = await deskPage.locator('#claim-list .row').count();
+      assert(claimRows === expectedAvailableCount, `待修复清单应渲染 ${expectedAvailableCount} 景，实际 ${claimRows}`);
+      const wallRows = await deskPage.locator('.claim-list .row').count();
+      assert(wallRows >= 4, `贡献者墙应至少 4 行，实际 ${wallRows}`);
+      record('共建页（待修复清单）', true, `待修复 ${claimRows} 景 · 贡献者墙 ${wallRows} 行`);
+    } else {
+      assert(await deskPage.locator('.complete-banner').first().isVisible(), '共建页应显示竣工横幅');
+      assert((await deskPage.locator('#claim-list').count()) === 0, '竣工态不应再渲染待认领清单');
+      const wallRows = await deskPage.locator('.claim-list .row').count();
+      assert(wallRows >= 4, `贡献者墙应至少 4 行，实际 ${wallRows}`);
+      const fixLinks = await deskPage.locator('.fix-links a').count();
+      assert(fixLinks >= 3, `竣工态应提供 3 个修订入口，实际 ${fixLinks}`);
+      assert(
+        (await deskPage.locator('.fix-links a[href*="revise-scene"]').count()) === 1,
+        '竣工态应提供考据修订入口',
+      );
+      record('共建页（竣工态）', true, `竣工横幅可见 · 3 个修订入口 · 贡献者墙 ${wallRows} 行`);
+    }
 
     // 2e. 3D massing page (/3d/)
     await deskPage.goto(`${origin}${BASE_PATH}/3d/`, { waitUntil: 'load' });
@@ -631,6 +640,71 @@ async function main() {
       `流畅档 · 可见开放基座 ${hudCheck.visiblePins} 枚 / 遮挡 ${hudCheck.occludedDots} · 0 溢出 · 0 错误`,
     );
     await mobCtx.close();
+
+    // 4. Hero srcset fallback when CDN fails (404)
+    const heroFbDetails = [];
+    for (const vp of [
+      { label: 'desktop', width: 1280, height: 800 },
+      { label: 'mobile', width: 390, height: 844 },
+    ]) {
+      const fbCtx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+      const fbErrors = [];
+      await fbCtx.route('**/*', async (route) => {
+        const url = route.request().url();
+        if (url.startsWith(origin) || url.startsWith('data:') || url.startsWith('blob:')) {
+          await route.continue();
+          return;
+        }
+        if (url.startsWith(CDN_PREFIX)) {
+          await route.fulfill({ status: 404, contentType: 'text/plain', body: 'Not Found' });
+          return;
+        }
+        const cleanUrl = url.split('?')[0].toLowerCase();
+        if (/\.(png|jpg|jpeg|webp|gif|svg|ico)$/.test(cleanUrl)) {
+          await route.fulfill({ status: 200, contentType: 'image/png', body: TINY_PNG });
+          return;
+        }
+        await route.fulfill({ status: 200, contentType: 'text/plain', body: '' });
+      });
+      const fbPage = await fbCtx.newPage();
+      fbPage.on('pageerror', (e) => fbErrors.push(`pageerror: ${e.message}`));
+      await fbPage.goto(`${origin}${BASE_PATH}/`, { waitUntil: 'load' });
+      await fbPage.waitForFunction(() => {
+        const img = document.querySelector('.hero img.bg');
+        return Boolean(img && img.complete && img.naturalWidth > 0);
+      }, null, { timeout: 5000 });
+      const info = await fbPage.evaluate(() => {
+        const img = document.querySelector('.hero img.bg');
+        return { currentSrc: img?.currentSrc || '', naturalWidth: img?.naturalWidth || 0 };
+      });
+      assert(info.currentSrc.startsWith(`${origin}${BASE_PATH}/images/hero/`), `[${vp.label}] CDN 失效后 hero 未回退到本地路径: ${info.currentSrc}`);
+      assert(info.naturalWidth > 0, `[${vp.label}] hero 回退后 naturalWidth 异常: ${info.naturalWidth}`);
+      assert(fbErrors.length === 0, `[${vp.label}] hero 回退存在页面错误: ${fbErrors.join('; ')}`);
+      heroFbDetails.push(`${vp.label}:${info.naturalWidth}px`);
+      await fbCtx.close();
+    }
+    record('首页大图 CDN 失效回退', true, heroFbDetails.join(' · '));
+
+    // 5. /?hq=1 auto-switches to sandbox view + safeJson XSS guard
+    const { safeJson } = await import('../src/utils/cdn.js');
+    const escaped = safeJson({ evil: '</script><script>alert(1)</script>' });
+    assert(!escaped.includes('<'), `safeJson 未正确转义 <: ${escaped}`);
+    const hqCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await setupContextRoutes(hqCtx, origin);
+    const hqPage = await hqCtx.newPage();
+    const hqErrors = [];
+    hqPage.on('pageerror', (e) => hqErrors.push(`pageerror: ${e.message}`));
+    hqPage.on('console', (m) => { if (m.type() === 'error') hqErrors.push(`console.error: ${m.text()}`); });
+    await hqPage.goto(`${origin}${BASE_PATH}/?hq=1`, { waitUntil: 'load' });
+    await hqPage.waitForFunction(() => {
+      const sb = document.getElementById('sandboxview');
+      const vt = document.querySelector('button.vt[data-view="sandbox"]');
+      return Boolean(sb && !sb.hidden && vt?.getAttribute('aria-pressed') === 'true');
+    }, null, { timeout: 15000 });
+    await hqPage.locator('.sb-canvas[data-stats]').waitFor({ state: 'visible', timeout: 15000 });
+    assert(hqErrors.length === 0, `/?hq=1 自动进沙盘存在控制台错误: ${hqErrors.join('; ')}`);
+    await hqCtx.close();
+    record('/?hq=1 自动切换沙盘与 safeJson 防护', true, '#sandboxview 可见 · .sb-canvas 启动 · safeJson 0 裸 <');
 
     await appendStepSummary(results);
   } catch (e) {

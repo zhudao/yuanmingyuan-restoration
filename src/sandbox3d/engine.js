@@ -16,6 +16,7 @@ import {
   createLandscape,
   createSkyDome,
   createWaterSystem,
+  registerScenePads,
 } from './skyWater.js';
 import { buildScenes3D } from './architecture.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -71,6 +72,7 @@ export function createYuanmingyuanSandbox({
   let showBoats = true;
   let autoTour = false;
   let hudHidden = false;
+  let hudFolded = false;
   let activePresetId = 'overview';
   let selectedSceneId = null;
   let paused = false;
@@ -134,6 +136,7 @@ export function createYuanmingyuanSandbox({
   const skyDome = createSkyDome();
   skyDome.userData.noGtao = true;
   scene.add(skyDome);
+  registerScenePads(scenes.map((s) => mapXZ(s.x, s.y)));
   const landscape = createLandscape(scene, SEASONS[seasonIdx], worldUniforms);
   const useLod = qualityMode === 'high';
   const arch = buildScenes3D(scene, scenes, claimMap, { lod: useLod });
@@ -277,7 +280,7 @@ export function createYuanmingyuanSandbox({
   // ---- LOD 模型（Blender 底稿的轻量化版本）+ 近景多处完整 GLB 按需替换 ----
   const Y_BOOST = 1.12;
   const DETAIL_CACHE_LIMIT = 8;
-  const LOD_SHA = 'e6897db626e2bc8724fe46aed4eb885bb1976572';
+  const LOD_SHA = 'ebdb2849aec289d7ff34d18608c61089113fafb9';
   const loadAbortCtrl = new AbortController();
   const lodState = { total: arch.lodSlots ? arch.lodSlots.length : 0, loaded: 0, failed: 0, on: useLod };
 
@@ -1236,6 +1239,9 @@ export function createYuanmingyuanSandbox({
     bloomPass.threshold = THREE.MathUtils.lerp(0.90, 0.74, atmo.nightFactor);
     arch.setNightFactor(atmo.nightFactor);
     updateSunArcUI();
+    try {
+      window.dispatchEvent(new CustomEvent('ymy-hour', { detail: { hour: currentHour } }));
+    } catch {}
   }
 
   // Camera flight
@@ -1362,7 +1368,12 @@ export function createYuanmingyuanSandbox({
   posterBtn.type = 'button';
   posterBtn.addEventListener('click', () => onRequestPoster?.());
 
-  topRight.append(posterBtn, maxBtn, compassBtn);
+  const foldBtn = el('button', 'sb-top-btn sb-fold-btn');
+  foldBtn.type = 'button';
+  foldBtn.setAttribute('aria-label', en ? 'Collapse or expand HUD controls' : '收起或展开沙盘控件');
+  foldBtn.addEventListener('click', () => setHudFolded(!hudFolded));
+
+  topRight.append(foldBtn, posterBtn, maxBtn, compassBtn);
   hud.append(topRight);
 
   // Bottom-left presets (2 rows of 5)
@@ -1843,6 +1854,14 @@ export function createYuanmingyuanSandbox({
     hudRects = next;
   }
 
+  function setHudFolded(v) {
+    hudFolded = Boolean(v);
+    hud.classList.toggle('is-hud-folded', hudFolded);
+    foldBtn.setAttribute('aria-expanded', String(!hudFolded));
+    foldBtn.textContent = hudFolded ? (en ? 'Controls' : '控制') : (en ? 'Collapse' : '收起');
+    refreshHudRects();
+  }
+
   function hitsHudControl(x, y, pad = 6) {
     for (const r of hudRects) {
       if (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) {
@@ -2272,6 +2291,7 @@ export function createYuanmingyuanSandbox({
   });
   ro.observe(container);
 
+  setHudFolded(Boolean(window.matchMedia && window.matchMedia('(max-width:740px)').matches));
   applyQuality(qualityMode);
   applyAtmosphere(currentHour);
 

@@ -93,7 +93,7 @@
         "titleEn": "Forty Views of the Yuanmingyuan: Emperor's Private Residence (1744)",
         "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Emperor%E2%80%99s_Private_Residence.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Emperor%E2%80%99s_Private_Residence.jpg?width=720",
+        "image": "/images/sources/jiuzhou-40views.webp",
         "note": "确证九洲清晏三进青灰瓦大殿中轴序列、前湖桥梁及西路楼阁山水意象。",
         "noteEn": "Shows the three-courtyard grey-tile axial sequence of the imperial quarters between Qian Hu and Hou Hu.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
@@ -155,7 +155,8 @@
       "楼周绕以回廊与水上曲桥，岸边环植垂柳并点缀太湖湖石，兼具观景与纳凉功能。"
     ],
     "inferred": [
-      "两层木构的具体柱高、门窗棂格、檐下彩画及水中倒影的光影细节据《四十景图咏》画面视觉推演。"
+      "两层木构的具体柱高、门窗棂格、檐下彩画及水中倒影的光影细节据《四十景图咏》画面视觉推演。",
+      "本版 2D 复原图遵循《四十景图咏》忠实画风方向，保留 1744 年绢本界画构图、两层临水楼阁、双翼曲折栈桥及左上峰顶小亭，仅延展左右苍松青绿山势并淡染石绿水色、隐去印章题诗；无任何伪文字。"
     ],
     "sources": [
       {
@@ -164,7 +165,7 @@
         "titleEn": "Forty Views of the Yuanmingyuan: Island of Heavenly Light (1744)",
         "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Island_of_Heavenly_Light.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Island_of_Heavenly_Light.jpg?width=720",
+        "image": "/images/sources/shangxiatiantian-40views.webp",
         "note": "为该景的核心形制依据，清晰记录临水两层楼阁、回廊曲桥与柳岸湖石布局。",
         "noteEn": "Primary visual source depicting the two-story lakeside pavilion, winding bridges, and willow banks.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
@@ -186,7 +187,8 @@
       "Encircled by winding verandas and zigzag bridges over the water, with weeping willows and Taihu garden rocks lining the shore for panoramic viewing and summer breeze."
     ],
     "inferredEn": [
-      "Exact 2-story column heights, window latticework, under-eave polychrome painting, and water reflections inferred visually from the Forty Views of the Yuanmingyuan album plate."
+      "Exact 2-story column heights, window latticework, under-eave polychrome painting, and water reflections inferred visually from the Forty Views of the Yuanmingyuan album plate.",
+      "This 2D restoration follows the 1744 silk-album gongbi direction, preserving the two-story lakeside viewing hall, twin zigzag trestle bridges with rectangular and hexagonal pavilions, rear valley courtyard, and upper-left cliffside lookout while extending flanking pines and blue-green hills to 3:2 with a subtle celadon water wash and zero seals or pseudo-text."
     ],
     "gazetteer": {
       "title": "圆明园百景图志",
@@ -277,7 +279,8 @@
       "共三十三间殿宇沿「卍」字四向折线相连，四周通设外廊，四面临水、冬暖夏凉。"
     ],
     "inferred": [
-      "水基石栏雕饰、外廊门窗棂花与远景岸线植栽据彩绘本及清代皇家水景亭榭形制推演。"
+      "水基石栏雕饰、外廊门窗棂花与远景岸线植栽据彩绘本及清代皇家水景亭榭形制推演。",
+      "本版 2D 复原图遵循《四十景图咏》忠实画风方向，保留 1744 年绢本界画「卍」字水殿构图与青绿山水设色，仅横幅延展左右湖山并淡染石绿水色、隐去印章题诗；无任何伪文字。"
     ],
     "sources": [
       {
@@ -286,7 +289,7 @@
         "titleEn": "Forty Views of the Yuanmingyuan: Universal Peace Building (1744)",
         "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Universal_Peace_Building.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Universal_Peace_Building.jpg?width=720",
+        "image": "/images/sources/wanfang-40views.webp",
         "note": "清晰呈现三十三间「卍」字形殿宇及水中汉白玉台基的俯瞰构图。",
         "noteEn": "Shows the distinctive 33-bay swastika-shaped hall rising directly from its marble water terrace.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
@@ -308,7 +311,8 @@
       "Thirty-three interconnected bays trace the four-armed swastika perimeter with continuous verandas surrounded by water on all sides."
     ],
     "inferredEn": [
-      "Terrace balustrade carvings, veranda latticework, and distant shoreline plantings inferred from the silk album and Qing imperial waterside pavilion forms."
+      "Terrace balustrade carvings, veranda latticework, and distant shoreline plantings inferred from the silk album and Qing imperial waterside pavilion forms.",
+      "This 2D restoration follows the 1744 silk-album gongbi direction, preserving the iconic Wanzi-plan waterfront palace composition and blue-green mineral mountain palette while extending to 3:2, adding a soft celadon water wash, and omitting seals, colophons, and pseudo-text."
     ],
     "gazetteer": {
       "title": "圆明园百景图志",
@@ -421,7 +425,7 @@
         "titleEn": "Forty Views of the Yuanmingyuan: Simple Life in Quietude (1744)",
         "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Simple_Life_in_Quietude.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Simple_Life_in_Quietude.jpg?width=720",
+        "image": "/images/sources/danbohingjing-40views.webp",
         "note": "确证素雅青灰瓦「田」字形十字卷棚屋顶、环岛水渠与田园意象。",
         "noteEn": "Confirms the cross-shaped grey-tile hip-and-gable roof, encircling stream, and pastoral rice paddies.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
@@ -556,7 +560,8 @@
       "后方九座楼阁以飞阁复道高低错落相连，屋面并用黄、绿、紫三色琉璃瓦，色彩极为富丽。"
     ],
     "inferred": [
-      "各楼阁具体开间尺寸、檐下彩画纹样与水上石基驳岸细节据《四十景图咏》仰视鸟瞰构图推演。"
+      "各楼阁具体开间尺寸、檐下彩画纹样与水上石基驳岸细节据《四十景图咏》仰视鸟瞰构图推演。",
+      "本版 2D 复原图按牵头人《四十景图咏》忠实画风样板要求重绘，保留 1744 年绢本界画构图、青绿山水设色与静穆氛围，仅横幅延展左右湖山并淡染石绿水色、隐去原件印章与题诗；小尺度屋檐匾额按原作留素净蓝金底，避免伪文字。"
     ],
     "sources": [
       {
@@ -565,7 +570,7 @@
         "titleEn": "Forty Views of the Yuanmingyuan: Beautiful Scene of the Square Pot (1744)",
         "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Beautiful_Scene_of_the_Square_Pot.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful_Scene_of_the_Square_Pot.jpg?width=720",
+        "image": "/images/sources/fanghu-40views.webp",
         "note": "详尽描绘福海东北岸「山」字形临水三亭、九座楼阁与三色琉璃屋顶格局。",
         "noteEn": "Illustrates the triad of waterfront pavilions, nine elevated halls connected by skyways, and polychrome glazed roofs.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
@@ -587,7 +592,8 @@
       "Behind them, nine multi-story towers link via elevated skybridges at varied heights, roofed in a vivid palette of yellow, green, and purple glazed tiles."
     ],
     "inferredEn": [
-      "Individual tower bay widths, eave polychrome motifs, and lakeside stone terrace details inferred from the elevated Forty Views of the Yuanmingyuan composition."
+      "Individual tower bay widths, eave polychrome motifs, and lakeside stone terrace details inferred from the elevated Forty Views of the Yuanmingyuan composition.",
+      "This 2D restoration prototype follows the 1744 silk-album gongbi direction: preserving Tang Dai and Shen Yuan's composition, mineral blue-green palette, and tranquil courtly atmosphere while extending the flanking lake and misty hills to 3:2, adding a subtle celadon water wash, omitting seals and colophons, and keeping miniature eave plaques cleanly blank to avoid pseudo-text."
     ],
     "gazetteer": {
       "title": "圆明园百景图志",
@@ -616,7 +622,8 @@
       "东侧小岛建六角亭并悬「瀛海仙山」匾，岛屿之间以朱红栏杆木曲桥相连。"
     ],
     "inferred": [
-      "建筑精细木作比例、岛屿山石轮廓及薄雾晨光氛围据《四十景图咏》画面推演。"
+      "建筑精细木作比例、岛屿山石轮廓及薄雾晨光氛围据《四十景图咏》画面推演。",
+      "本版 2D 复原图遵循《四十景图咏》忠实画风方向，保留 1744 年绢本界画构图、设色与「一池三山」氛围，仅延展为 3:2 横幅并轻染淡石绿水波、隐去印章题诗；小尺度屋檐匾额留素净底色，避免伪文字。"
     ],
     "sources": [
       {
@@ -625,7 +632,7 @@
         "titleEn": "Forty Views of the Yuanmingyuan: Jade Terrace of Paradise Island (1744)",
         "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Jade_Terrace_of_Paradise_Island.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jade_Terrace_of_Paradise_Island.jpg?width=720",
+        "image": "/images/sources/pengdao-40views.webp",
         "note": "确证福海一池三山岛群位置、红栏曲桥及蓝瓦黄剪边宫殿屋色。",
         "noteEn": "Confirms the three-islet Fu Hai layout, red-balustrade zigzag bridges, and blue-and-yellow glazed tiles.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
@@ -647,7 +654,8 @@
       "A hexagonal pavilion bearing the \"Yinghai Xianshan\" plaque occupies the east islet, linked by vermilion-railed timber zigzag bridges."
     ],
     "inferredEn": [
-      "Detailed timber joinery ratios, islet rock contours, and misty dawn atmosphere inferred directly from the Forty Views of the Yuanmingyuan album plate."
+      "Detailed timber joinery ratios, islet rock contours, and misty dawn atmosphere inferred directly from the Forty Views of the Yuanmingyuan album plate.",
+      "This 2D restoration follows the 1744 silk-album gongbi direction, preserving Tang Dai and Shen Yuan's composition, mineral palette, and One-Pond-Three-Islands mood while extending the scroll to 3:2, adding a subtle celadon water wash, omitting seals and colophons, and keeping miniature eave plaques cleanly blank to avoid pseudo-text."
     ],
     "gazetteer": {
       "title": "圆明园百景图志",
@@ -763,7 +771,7 @@
         "titleEn": "Forty Views of the Yuanmingyuan: Bridge at the Distillery and Lotus Pond (1744)",
         "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Bridge_at_the_Distillery_and_Lotus_Pond.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bridge_at_the_Distillery_and_Lotus_Pond.jpg?width=720",
+        "image": "/images/sources/quyuanfenghe-40views.webp",
         "note": "确证九孔汉白玉长桥、东西双牌楼、北岸主殿与东岸「饮练长虹」重檐亭布局。",
         "noteEn": "Establishes the nine-arch marble bridge, twin archways, lakeside main hall, and eastern square double-eave pavilion.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
@@ -5949,5 +5957,248 @@
       "pagesEn": "pp. 510–513",
       "pdfPages": "575–578"
     }
+  },
+  "shenliudushutang": {
+    "confirmed": [
+      "位于澡身浴德景区望瀛洲之西，系康熙朝旧构，为后来廓然大公（双鹤斋）之旧称。",
+      "主体为南向三间书堂正殿、前后出廊，外檐悬雍正四年（1726）御题“深柳读书堂”匾。"
+    ],
+    "inferred": [
+      "东西配房、曲折游廊、临溪方亭、单孔石拱桥及太湖石叠山细节为依据传统清代园林形制的参数化示意推演。",
+      "《圆明园百景图志》纸本具体页码待对照原书核补，当前仅引用公开文献与本仓库条目摘要，未上传任何受版权保护扫描图版。"
+    ],
+    "confirmedEn": [
+      "Located west of Wangying Zhou in the Zaoshen Yude area, a Kangxi-era building formerly known as the earlier site of Kuoran Dagong (Shuanghe Zhai).",
+      "The main structure is a three-bay south-facing study hall with front and rear verandas, bearing Emperor Yongzheng's 1726 imperial plaque reading Shenliu Dushutang."
+    ],
+    "inferredEn": [
+      "Flanking wing rooms, covered corridors, lakeside square pavilion, single-arch marble bridge, and Taihu rockery details are parametric schematic reconstructions following Qing imperial garden conventions.",
+      "Specific printed page numbers in Yuanmingyuan Baijing Tuzhi remain pending physical-book verification; only public historical records and repository metadata are cited, with zero copyrighted scans uploaded."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》条目索引（纸本页码待核）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi entry index (printed pages pending check)",
+        "note": "基准志书：圆明园管理处编，中国大百科全书出版社，2010年9月第1版（ISBN 978-7-5000-8403-7）。本条仅采信公开文献及既有标注，未虚构页码。",
+        "noteEn": "Baseline gazetteer: Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (ISBN 978-7-5000-8403-7). Only public records and existing annotations are used without fabricating page numbers."
+      },
+      {
+        "type": "archive",
+        "title": "雍正帝《园景十二咏·深柳读书堂》及雍正四年御题匾额文献记载",
+        "titleEn": "Emperor Yongzheng's Twelve Poems on the Garden: Shenliu Dushutang and 1726 plaque record",
+        "note": "佐证景点得名源于唐代刘眘虚诗句“闲门向山路，深柳读书堂”，并确认为雍正早期书斋旧称。",
+        "noteEn": "Confirms the name derives from Tang poet Liu Shenxu's couplet and records its early use as Yongzheng's garden study hall."
+      }
+    ],
+    "crossValidation": {
+      "checkedOn": "2026-12-20",
+      "commons": [],
+      "wikidata": [],
+      "method": "对照公开清代园史文献与本仓库条目核查；暂无已核验之独立 Wikimedia Commons 文件或 Wikidata QID。"
+    }
+  },
+  "santanyinyue": {
+    "confirmed": [
+      "位于福海东北岸、方壶胜境西侧，为写仿杭州西湖十景的池月园林。",
+      "乾隆九年（1744）《方壶胜境》诗序记载：“东为蕊珠宫，西则三潭印月，净渌空明，又辟一胜境矣。”",
+      "西侧池水中鼎立三座葫芦形石塔，东岸设临水敞榭与亭廊，悬乾隆御书“三潭印月”匾。"
+    ],
+    "inferred": [
+      "攒尖赏月亭、九曲石桥、二仙洞叠石及荷池垂柳细部依公开文献记载与传统江南写仿园林形制推演。",
+      "《圆明园百景图志》纸本具体页码待对照原书核补，当前未虚构页码或 Wikidata QID，未上传版权扫描图。"
+    ],
+    "confirmedEn": [
+      "Situated west of Fanghu Shengjing on the northeast shore of Fu Hai as a moonlit water garden modeled after West Lake's Ten Scenes in Hangzhou.",
+      "Emperor Qianlong's 1744 preface to Fanghu Shengjing notes Ruizhu Palace to the east and Santan Yinyue to the west, clear and bright.",
+      "Three gourd-shaped stone lantern pagodas stand in the western pond facing an east-shore open hall and pavilion bearing Qianlong's Santan Yinyue plaque."
+    ],
+    "inferredEn": [
+      "The emerald pyramid-roofed moon-viewing pavilion, zigzag marble bridge, Erxian Cave rockery motif, and lotus/willow plantings are inferred from public historical descriptions and Jiangnan-inspired Qing garden conventions.",
+      "Specific printed page numbers in Yuanmingyuan Baijing Tuzhi remain pending physical-book verification; no page numbers or Wikidata QIDs are fabricated, and no copyrighted scans are uploaded."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》条目索引（纸本页码待核）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi entry index (printed pages pending check)",
+        "note": "基准志书：圆明园管理处编，中国大百科全书出版社，2010年9月第1版（ISBN 978-7-5000-8403-7）。本条未虚构具体页码。",
+        "noteEn": "Baseline gazetteer: Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (ISBN 978-7-5000-8403-7). No specific page numbers are fabricated."
+      },
+      {
+        "type": "archive",
+        "title": "乾隆九年（1744）《方壶胜境》诗序及三潭石塔遗址记载",
+        "titleEn": "Emperor Qianlong's 1744 preface to Fanghu Shengjing and Three Stone Pagodas site records",
+        "note": "记载三潭印月位于方壶胜境西侧，西池设三塔、东岸配临水敞榭与石桥。",
+        "noteEn": "Documents Santan Yinyue west of Fanghu Shengjing with three pond pagodas, east-shore open hall, and stone bridge."
+      }
+    ],
+    "crossValidation": {
+      "checkedOn": "2026-12-20",
+      "commons": [],
+      "wikidata": [],
+      "method": "对照乾隆诗序等公开史料及遗址信息核查；暂无已核验之独立 Wikimedia Commons 文件或 Wikidata QID。"
+    }
+  },
+  "qichunyuan-gongmen": {
+    "confirmed": [
+      "嘉庆十四年（1809）添建，俗称“新宫门”，位于正觉寺东，系今圆明园遗址公园南大门。",
+      "门外设大影壁、石铺广场及东西朝房；主殿面阔五间，悬「勤政」匾，门内有月河与石桥。"
+    ],
+    "inferred": [
+      "五间宫门殿屋顶举折、朝房开间尺度、影壁细部及月河三桥比例均为依据清代皇家宫门规制的参数化示意推演。",
+      "《圆明园百景图志》纸本具体页码待对照原书核补，当前未虚构页码或 Wikidata QID，未上传版权扫描图。"
+    ],
+    "confirmedEn": [
+      "Added in 1809 and known as the New Palace Gate east of Zhengjue Temple; today serves as the south main entrance to the Yuanmingyuan Ruins Park.",
+      "Fronted by a large screen wall, stone-paved plaza, and flanking duty halls; the five-bay main gate hall bears the Qinzheng plaque, backed by a crescent moat and stone bridge."
+    ],
+    "inferredEn": [
+      "Roof curvature, duty-hall bay dimensions, screen-wall ornament, and the three inner moat bridges are parametric schematic reconstructions following Qing imperial gate conventions.",
+      "Specific printed page numbers in Yuanmingyuan Baijing Tuzhi remain pending physical-book verification; no page numbers or Wikidata QIDs are fabricated, and no copyrighted scans are uploaded."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》条目索引（纸本页码待核）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi entry index (printed pages pending check)",
+        "note": "基准志书：圆明园管理处编，中国大百科全书出版社，2010年9月第1版（ISBN 978-7-5000-8403-7）。本条未虚构具体页码。",
+        "noteEn": "Baseline gazetteer: Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (ISBN 978-7-5000-8403-7). No specific page numbers are fabricated."
+      },
+      {
+        "type": "archive",
+        "title": "绮春园宫门（新宫门）公开沿革与遗址形制记载",
+        "titleEn": "Public historical and site records of Qichunyuan Palace Gate (New Palace Gate)",
+        "note": "记载嘉庆十四年添建新宫门、门外影壁与东西朝房、门内月河与迎晖殿序列。",
+        "noteEn": "Documents the 1809 construction, outer screen wall, flanking duty halls, and inner crescent moat leading toward Yinghui Dian."
+      }
+    ],
+    "crossValidation": {
+      "checkedOn": "2026-12-20",
+      "commons": [],
+      "wikidata": [],
+      "method": "对照公开清代园史文献及遗址信息核查；暂无已核验之独立 Wikimedia Commons 文件或 Wikidata QID。"
+    }
+  },
+  "changhetang": {
+    "confirmed": [
+      "位于绮春园绿满轩之南岛，嘉庆十九年（1814）前后修葺改建。",
+      "南向正殿面阔五间、两卷式大殿（前后有廊），外檐悬“畅和堂”匾，内额“写曙涵春”。"
+    ],
+    "inferred": [
+      "两卷正殿与东西配房游廊、西角临水方亭、单孔石拱桥及太湖叠石细节为依据传统清代水岛园林形制的参数化示意推演。",
+      "《圆明园百景图志》纸本具体页码待对照原书核补，当前未虚构页码或 Wikidata QID，未上传版权扫描图。"
+    ],
+    "confirmedEn": [
+      "Located on the southern islet opposite Lüman Xuan in Qichun Yuan, renovated and rebuilt around 1814.",
+      "A five-bay south-facing double-rolled gable main hall with front and rear verandas, bearing the Changhe Tang outer plaque and inner plaques."
+    ],
+    "inferredEn": [
+      "The double-rolled main hall, side wing rooms, corridors, square lakeside pavilion, single-arch marble bridge, and Taihu rockeries are parametric schematic reconstructions following Qing garden conventions.",
+      "Specific printed page numbers in Yuanmingyuan Baijing Tuzhi remain pending physical-book verification; no page numbers or Wikidata QIDs are fabricated, and no copyrighted scans are uploaded."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》条目索引（纸本页码待核）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi entry index (printed pages pending check)",
+        "note": "基准志书：圆明园管理处编，中国大百科全书出版社，2010年9月第1版（ISBN 978-7-5000-8403-7）。本条未虚构具体页码。",
+        "noteEn": "Baseline gazetteer: Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (ISBN 978-7-5000-8403-7). No specific page numbers are fabricated."
+      },
+      {
+        "type": "archive",
+        "title": "绮春园畅和堂与绿满轩景群公开园史记载",
+        "titleEn": "Public garden history records for Changhe Tang and Lüman Xuan precinct",
+        "note": "记载两岛水景格局、五间两卷正殿与东西配殿游廊组合。",
+        "noteEn": "Records the twin-islet waterside layout, five-bay double-rolled main hall, and flanking wing halls with corridors."
+      }
+    ],
+    "crossValidation": {
+      "checkedOn": "2026-12-20",
+      "commons": [],
+      "wikidata": [],
+      "method": "对照公开清代园史与样式雷文字资料核查；暂无已核验之独立 Wikimedia Commons 文件或 Wikidata QID。"
+    }
+  },
+  "liuxiangzhu": {
+    "confirmed": [
+      "榴香渚（亦作「流香渚」）为长春园早期临水景致之一，与思永斋一带水景相望。",
+      "道光帝《泠然阁》诗有「解缆流香渚，青岚林在望」句，印证其水渚泊舟意象。"
+    ],
+    "inferred": [
+      "三间卷棚顶泊岸轩榭、西侧配屋、东南攒尖方亭及东北单孔石拱桥布局系依水渚地理特征与清代园林惯例推演。",
+      "太湖石叠石、荷叶分布、松柳及红花石榴树点位属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Liuxiang Zhu (also written as flowing-fragrance islet) was one of the early waterside scenes of Changchun Yuan, facing the waters near Siyong Zhai.",
+      "The Daoguang emperor's poem on Lingran Ge notes casting off by boat at Liuxiang Zhu with misty green hills in view."
+    ],
+    "inferredEn": [
+      "The 3-bay rolled-ridge landing hall, west wing, SE square pavilion and NE single-arch marble bridge follow Qing imperial waterside garden conventions.",
+      "Rockeries, lotus pads, pines, willows and flowering pomegranate trees are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》与 108 景名录（长春园 · 榴香渚）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi & 108-Scene Register (Changchun Yuan · Liuxiang Zhu)",
+        "note": "本景列入《圆明园盛世一百零八景图注》长春园序列，亦见道光御制诗题咏；具体图注页码与考古测绘待补。",
+        "noteEn": "Listed in the 108-scene register for Changchun Yuan and referenced in Daoguang imperial poetry; detailed gazetteer pages and archaeological survey pending."
+      }
+    ]
+  },
+  "xiaoyoutianyuan": {
+    "confirmed": [
+      "小有天园位于长春园思永斋景区内，为环岛水景院落中的独立园中园。",
+      "见《日下旧闻考》及思永斋平面图标注，列入 108 景体系。"
+    ],
+    "inferred": [
+      "白墙围合院落、三间卷棚顶书斋、西北假山高台方亭、东厢配房及南向单孔石桥属清代园中园常规形制推演。",
+      "院内太湖石峰、银杏、松柳与荷叶属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Xiaoyoutian Yuan sat inside the Siyong Zhai precinct of Changchun Yuan as a distinct walled garden-within-a-garden on an islet.",
+      "Recorded in the Rixia Jiuwen Kao, marked on the Siyong Zhai plan, and listed in the 108-scene register."
+    ],
+    "inferredEn": [
+      "The whitewashed courtyard wall, 3-bay rolled-ridge study hall, NW rockery pavilion, east annex and south marble bridge are inferred from Qing imperial garden conventions.",
+      "Taihu rock peaks, ginkgos, pines, willows and lotus pads are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《日下旧闻考》与 108 景名录（长春园 · 小有天园）",
+        "titleEn": "Rixia Jiuwen Kao & 108-Scene Register (Changchun Yuan · Xiaoyoutian Yuan)",
+        "note": "《圆明园盛世一百零八景图注》长春园名录及清代档案平面记载；具体志书页码待补。",
+        "noteEn": "Referenced in the 108-scene register and Qing archive plans for Siyong Zhai; detailed gazetteer page citations pending."
+      }
+    ]
+  },
+  "congfangxie": {
+    "confirmed": [
+      "丛芳榭为长春园早期景群之一，约建于乾隆十年前后。",
+      "列入《圆明园盛世一百零八景图注》长春园 108 景名录。"
+    ],
+    "inferred": [
+      "探入湖面的块石水台、五间开敞卷棚顶水榭、东西翼屋曲廊、后排五间正殿及前景西南花岛方亭与石桥依园林名义与清代水榭惯例推演。",
+      "牡丹花丛、太湖石、垂柳松柏与荷叶属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Congfang Xie belonged to the early scene groups of Changchun Yuan, built around the early Qianlong reign (c. 1745).",
+      "Listed in the 108-scene register for Changchun Yuan."
+    ],
+    "inferredEn": [
+      "The projecting stone terrace, 5-bay open lakeside water-pavilion, angled side wings with corridors, rear 5-bay hall and foreground islet pavilion are inferred from Qing waterside garden practice.",
+      "Peony terraces, rockeries, willows, pines and lotus pads are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》与 108 景名录（长春园 · 丛芳榭）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi & 108-Scene Register (Changchun Yuan · Congfang Xie)",
+        "note": "本景列入《圆明园盛世一百零八景图注》长春园早期景群；具体图注与页码待补。",
+        "noteEn": "Listed in the 108-scene register among early Changchun Yuan scene groups; detailed annotation and page citations pending."
+      }
+    ]
   }
 }

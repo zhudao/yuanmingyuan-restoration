@@ -4274,133 +4274,165 @@
   "danhuaitang": [
     {
       "pos": [
-        -12,
-        4,
-        6
+        0.0,
+        5.2,
+        20.5
       ],
       "norm": [
         0,
-        0.6,
-        0.8
-      ],
-      "label": "长春园宫门",
-      "labelEn": "Changchun Yuan main gate",
-      "note": "五间宫门门殿，门楣悬御笔长春园匾，俗称二宫门。",
-      "noteEn": "Five-bay gate hall with Qianlong's Changchun Yuan plaque, the Second Palace Gate."
-    },
-    {
-      "pos": [
-        -4,
-        6,
-        3
-      ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "澹怀堂大殿",
-      "labelEn": "Danhuai Tang main hall",
-      "note": "宫门中轴北端正殿，面阔五间，为长春园正殿。",
-      "noteEn": "The five-bay main hall on the central axis, principal hall of Changchun Yuan."
-    },
-    {
-      "pos": [
-        4,
-        8,
+        1,
         0
       ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "重檐方亭与牌楼门",
-      "labelEn": "Double-eaved square pavilion and archway",
-      "note": "中轴院落中的重檐方亭、牌楼门与叠落游廊。",
-      "noteEn": "Square double-eaved pavilion, ceremonial archway and stepped corridors."
+      "label": "长春园正宫门",
+      "labelEn": "Changchun Yuan Main Gate",
+      "note": "五间灰瓦黄剪边门殿（俗称二宫门），悬右起「園春長」御匾。",
+      "noteEn": "Five-bay Second Palace Gate with yellow-trimmed grey roof and Changchun Yuan plaque."
     },
     {
       "pos": [
-        12,
-        10,
-        -3
+        4.6,
+        2.2,
+        28.0
       ],
       "norm": [
         0,
-        0.6,
-        0.8
+        1,
+        0
       ],
-      "label": "众乐亭与临河",
-      "labelEn": "Zhongle pavilion and river",
-      "note": "本景北端临河众乐亭及河道。",
-      "noteEn": "Zhongle pavilion at the northern river edge of the precinct."
+      "label": "月台铜麒麟",
+      "labelEn": "Bronze Guardian Qilin",
+      "note": "宫门前汉白玉须弥座上东西对置铜铸麒麟一对。",
+      "noteEn": "One of a pair of bronze Qilin flanking the palace gate terrace."
+    },
+    {
+      "pos": [
+        0.0,
+        5.8,
+        -8.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "澹怀堂正殿",
+      "labelEn": "Danhuai Tang Main Hall",
+      "note": "长春园中轴正殿，面阔五间坐于须弥座台基上。",
+      "noteEn": "Five-bay principal hall of Changchun Yuan on a white-marble Sumeru terrace."
+    },
+    {
+      "pos": [
+        0.0,
+        4.8,
+        -3.35
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "「澹怀堂」匾额",
+      "labelEn": "Danhuai Tang Plaque",
+      "note": "南檐下悬深蓝底金字繁体右起「堂懷澹」匾额。",
+      "noteEn": "Deep-indigo gold-lettered traditional plaque under the south eave."
+    },
+    {
+      "pos": [
+        0.0,
+        4.6,
+        -29.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "北端众乐亭与石桥",
+      "labelEn": "Zhongle Pavilion & Canal Bridge",
+      "note": "中轴北端临河厅榭，经汉白玉单孔石桥跨越河道。",
+      "noteEn": "Riverside pavilion terminating the north axis beside a marble arch bridge."
     }
   ],
   "siyongzhai": [
     {
       "pos": [
-        -12,
-        4,
-        6
+        -2.0,
+        5.2,
+        -1.5
       ],
       "norm": [
         0,
-        0.6,
-        0.8
-      ],
-      "label": "思永斋正殿",
-      "labelEn": "Siyong Zhai main hall",
-      "note": "环岛主院落正殿，灰瓦歇山顶。",
-      "noteEn": "Main hall of the island courtyard under a grey-tile hip-and-gable roof."
-    },
-    {
-      "pos": [
-        -4,
-        6,
-        3
-      ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "抱清楼",
-      "labelEn": "Baoqing Lou",
-      "note": "岛上二层楼阁，平面图所示。",
-      "noteEn": "Two-storey tower on the island, as shown on the plan."
-    },
-    {
-      "pos": [
-        4,
-        8,
+        1,
         0
       ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "横秀亭与小有天园",
-      "labelEn": "Hengxiu Ting and Xiaoyoutian Yuan",
-      "note": "岛上亭榭与小园景。",
-      "noteEn": "Pavilion and small garden feature on the island."
+      "label": "思永斋正殿",
+      "labelEn": "Siyong Zhai Main Hall",
+      "note": "五间灰瓦绿剪边歇山顶正殿，坐落环岛中心院落。",
+      "noteEn": "Five-bay grey-tile xieshan main hall at the heart of the ring-moated island."
     },
     {
       "pos": [
-        12,
-        10,
-        -3
+        -2.0,
+        4.4,
+        2.55
       ],
       "norm": [
         0,
-        0.6,
-        0.8
+        1,
+        0
       ],
-      "label": "迎步廊与石桥",
-      "labelEn": "Yingbu corridor and stone bridge",
-      "note": "回廊联络殿宇，石桥连接对岸。",
-      "noteEn": "Corridors linking halls, with a stone bridge to the shore."
+      "label": "「思永斋」匾额",
+      "labelEn": "Siyong Zhai Plaque",
+      "note": "南檐下悬深蓝底金字繁体右起「齋永思」匾额。",
+      "noteEn": "Deep-indigo gold-lettered traditional plaque reading Siyong Zhai."
+    },
+    {
+      "pos": [
+        13.2,
+        8.8,
+        -6.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "二层抱清楼",
+      "labelEn": "Two-Story Baoqing Lou",
+      "note": "东北隅重檐二层楼阁，俯瞰环岛水面与荷塘。",
+      "noteEn": "Two-story double-eave lakeside tower in the northeast quadrant."
+    },
+    {
+      "pos": [
+        -12.6,
+        5.6,
+        9.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "重檐横秀亭",
+      "labelEn": "Hengxiu Double-Eave Pavilion",
+      "note": "西南角隅双层攒尖顶方亭，与迎步廊相连。",
+      "noteEn": "Double-eave square pyramid-roof pavilion connected to the west corridor."
+    },
+    {
+      "pos": [
+        -2.0,
+        1.4,
+        23.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "南侧环岛石拱桥",
+      "labelEn": "South Moat Marble Bridge",
+      "note": "跨越环岛水道连接南岸与岛上三间门殿。",
+      "noteEn": "White-marble arch bridge spanning the moat to the south gatehouse."
     }
   ],
   "dequange": [
@@ -4488,265 +4520,329 @@
   "zhuanxiangfan": [
     {
       "pos": [
-        -12,
-        4,
-        6
+        -1.5,
+        6.2,
+        -1.8
       ],
       "norm": [
         0,
-        0.6,
-        0.8
-      ],
-      "label": "高台殿宇",
-      "labelEn": "Terrace hall",
-      "note": "高台地上的三间殿宇，覆灰瓦歇山顶。",
-      "noteEn": "Three-bay hall on the raised terrace under a grey hip-and-gable roof."
-    },
-    {
-      "pos": [
-        -4,
-        6,
-        3
-      ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "临湖轩榭",
-      "labelEn": "Lakeside pavilion",
-      "note": "台前临湖的亭榭与观景平台。",
-      "noteEn": "Lakeside pavilion and viewing platform at the terrace edge."
-    },
-    {
-      "pos": [
-        4,
-        8,
+        1,
         0
       ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "粉墙与回廊",
-      "labelEn": "Enclosure wall and corridor",
-      "note": "院落周围粉墙与折廊。",
-      "noteEn": "Garden wall and turning corridors around the courtyard."
+      "label": "高台主殿（转香帆）",
+      "labelEn": "Zhuanxiang Fan Main Hall",
+      "note": "坐于抬升高台须弥座上的三间灰瓦绿剪边歇山顶殿宇。",
+      "noteEn": "Three-bay green-trimmed grey-tile xieshan hall crowning the elevated terrace."
     },
     {
       "pos": [
-        12,
-        10,
-        -3
+        -1.5,
+        5.4,
+        1.62
       ],
       "norm": [
         0,
-        0.6,
-        0.8
+        1,
+        0
       ],
-      "label": "巨湖与线法山远景",
-      "labelEn": "Great lake and Perspective Hill",
-      "note": "台前巨湖及北侧西洋楼线法山远景。",
-      "noteEn": "The great lake below and Perspective Hill of the Western Mansions to the north."
+      "label": "「平畴交远风」匾额",
+      "labelEn": "Imperial Plaque",
+      "note": "南檐下悬深蓝底金字繁体右起「風遠交疇平」御笔匾。",
+      "noteEn": "Deep-indigo gold-lettered plaque under the south eave reading Pingchou Jiao Yuanfeng."
+    },
+    {
+      "pos": [
+        -12.6,
+        5.8,
+        9.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "临湖观景方亭",
+      "labelEn": "Waterside Square Pavilion",
+      "note": "西南高台角隅攒尖顶方亭，俯瞰开阔湖面。",
+      "noteEn": "Square pyramid-roof pavilion perched on the SW terrace corner."
+    },
+    {
+      "pos": [
+        11.2,
+        4.9,
+        3.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "东侧临湖轩榭",
+      "labelEn": "East Waterside Wing",
+      "note": "三间卷棚顶临水配轩，由游廊与主殿相连。",
+      "noteEn": "Three-bay rolled-ridge side hall linked to the main hall by corridors."
+    },
+    {
+      "pos": [
+        0.0,
+        1.2,
+        18.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "高台亲水石阶",
+      "labelEn": "Terrace Stone Landing Steps",
+      "note": "自高台直落湖岸的汉白玉步阶码头。",
+      "noteEn": "White-marble steps descending from the terrace to the lakeshore."
     }
   ],
   "yingqingzhai": [
     {
       "pos": [
-        -12,
-        4,
-        6
+        0.0,
+        5.0,
+        -3.8
       ],
       "norm": [
         0,
-        0.6,
-        0.8
-      ],
-      "label": "映清斋书斋",
-      "labelEn": "Yingqing Zhai study",
-      "note": "东北斜向钟式书斋九间，三面临池。",
-      "noteEn": "Nine-bay study set diagonally north-east, facing water on three sides."
-    },
-    {
-      "pos": [
-        -4,
-        6,
-        3
-      ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "昭旷亭",
-      "labelEn": "Zhaokuang Ting",
-      "note": "临池重檐四方亭，御书昭旷亭匾。",
-      "noteEn": "Double-eaved square pavilion by the pool with Qianlong plaque."
-    },
-    {
-      "pos": [
-        4,
-        8,
+        1,
         0
       ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "弓形游廊",
-      "labelEn": "Bow-shaped corridors",
-      "note": "左右弓形游廊，面水联络各殿。",
-      "noteEn": "Bow-shaped corridors facing the water, linking the halls."
+      "label": "九间映清斋主斋",
+      "labelEn": "Nine-Bay Yingqing Zhai Hall",
+      "note": "三面临池的九间卷棚顶书斋主宇，气势舒展。",
+      "noteEn": "Nine-bay rolled-ridge scholar study hall surrounded on three sides by water."
     },
     {
       "pos": [
-        12,
-        10,
-        -3
+        0.0,
+        4.2,
+        -0.25
       ],
       "norm": [
         0,
-        0.6,
-        0.8
+        1,
+        0
       ],
-      "label": "晴望楼与益思堂",
-      "labelEn": "Qingwang Lou and Yisi Tang",
-      "note": "区内楼堂建筑。",
-      "noteEn": "Tower and hall within the precinct."
+      "label": "「映清斋」匾额",
+      "labelEn": "Yingqing Zhai Plaque",
+      "note": "南檐下悬深蓝底金字繁体右起「齋清映」匾额。",
+      "noteEn": "Deep-indigo gold-lettered traditional plaque reading Yingqing Zhai."
+    },
+    {
+      "pos": [
+        -8.6,
+        5.8,
+        11.4
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "重檐昭旷亭",
+      "labelEn": "Zhaokuang Double-Eave Pavilion",
+      "note": "临池双层攒尖顶方亭，与西弓形游廊呼应。",
+      "noteEn": "Double-eave lakeside square pavilion paired with the west bow corridor."
+    },
+    {
+      "pos": [
+        12.2,
+        8.8,
+        -14.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "二层晴望楼",
+      "labelEn": "Two-Story Qingwang Lou",
+      "note": "东北隅重檐二层楼阁，北瞰园中池石松影。",
+      "noteEn": "Two-story double-eave tower in the northeast quadrant."
+    },
+    {
+      "pos": [
+        0.0,
+        1.4,
+        17.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "南侧跨水石拱桥",
+      "labelEn": "South Channel Marble Bridge",
+      "note": "单孔汉白玉拱桥跨越荷塘连接半岛南岸。",
+      "noteEn": "Single-arch white-marble bridge spanning the lotus channel."
     }
   ],
   "ruyuan": [
     {
       "pos": [
-        -12,
-        4,
-        6
+        -2.5,
+        4.9,
+        -11.4
       ],
       "norm": [
         0,
-        0.6,
-        0.8
-      ],
-      "label": "如园正殿",
-      "labelEn": "Ruyuan main hall",
-      "note": "园中主院落正殿如园。",
-      "noteEn": "The main hall Ruyuan in the central courtyard."
-    },
-    {
-      "pos": [
-        -4,
-        6,
-        3
-      ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "观云榭与新赏室",
-      "labelEn": "Guanyun Xie and Xinshang Shi",
-      "note": "临水轩榭与书室，御书匾文。",
-      "noteEn": "Waterside pavilion and studio, both with imperial plaques."
-    },
-    {
-      "pos": [
-        4,
-        8,
+        1,
         0
       ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "湖石假山",
-      "labelEn": "Rockery",
-      "note": "园内太湖石假山叠石为骨。",
-      "noteEn": "Taihu rockery forming the skeleton of the garden."
+      "label": "如园正殿",
+      "labelEn": "Ruyuan Main Hall",
+      "note": "仿江宁瞻园主厅，五间卷棚顶面朝中央曲池。",
+      "noteEn": "Five-bay rolled-ridge main hall inspired by Nanjing's Zhan Yuan."
     },
     {
       "pos": [
-        12,
-        10,
-        -3
+        -2.5,
+        4.1,
+        -7.72
       ],
       "norm": [
         0,
-        0.6,
-        0.8
+        1,
+        0
       ],
-      "label": "曲池与回廊",
-      "labelEn": "Pond and winding corridors",
-      "note": "曲池环绕、游廊折转联络亭榭。",
-      "noteEn": "Curving pond and turning corridors linking the pavilions."
+      "label": "「如园」匾额",
+      "labelEn": "Ruyuan Plaque",
+      "note": "南檐下悬深蓝底金字繁体右起「園如」匾额。",
+      "noteEn": "Deep-indigo gold-lettered plaque under the south eave reading Ruyuan."
+    },
+    {
+      "pos": [
+        16.8,
+        8.6,
+        -11.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "东北冠霞阁",
+      "labelEn": "Guanxia Ge Tower",
+      "note": "二层重檐楼阁，俯瞰粉墙水院与假山松柳。",
+      "noteEn": "Two-story double-eave tower overlooking the pond and white walls."
+    },
+    {
+      "pos": [
+        -5.6,
+        4.4,
+        10.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "南岸写镜亭",
+      "labelEn": "Xiejing Square Pavilion",
+      "note": "南侧池岸攒尖方亭，与折转游廊互为对景。",
+      "noteEn": "Square waterside pavilion framing the south bank and zig-zag corridor."
+    },
+    {
+      "pos": [
+        1.5,
+        1.3,
+        1.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "中央跨池石拱桥",
+      "labelEn": "Central Pond Arch Bridge",
+      "note": "汉白玉石拱桥横跨曲池，串联正殿与南院。",
+      "noteEn": "Marble arched bridge crossing the central garden pond."
     }
   ],
   "jianyuan": [
     {
       "pos": [
-        -12,
-        4,
-        6
+        -3.0,
+        5.1,
+        3.2
       ],
       "norm": [
         0,
-        0.6,
-        0.8
-      ],
-      "label": "临湖敞宇",
-      "labelEn": "Lakeside open hall",
-      "note": "西向临湖敞宇五间，悬鉴园匾。",
-      "noteEn": "Five-bay open hall facing west to the lake with the Jianyuan plaque."
-    },
-    {
-      "pos": [
-        -4,
-        6,
-        3
-      ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "芳晖楼",
-      "labelEn": "Fanghui Lou",
-      "note": "园内二层楼阁建筑。",
-      "noteEn": "Two-storey tower within the garden."
-    },
-    {
-      "pos": [
-        4,
-        8,
+        1,
         0
       ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "乐性斋与师善堂",
-      "labelEn": "Lexing Zhai and Shishan Tang",
-      "note": "园内斋堂建筑群。",
-      "noteEn": "Studio and hall group within the garden."
+      "label": "五间临湖敞宇（鉴园）",
+      "labelEn": "Jianyuan Lakeside Hall",
+      "note": "坐于须弥座台基上的五间敞宇，俯瞰长湖碧水。",
+      "noteEn": "Five-bay lakeside open hall seated on a white-marble Sumeru terrace."
     },
     {
       "pos": [
-        12,
-        10,
-        -3
+        -3.0,
+        4.2,
+        6.98
       ],
       "norm": [
         0,
-        0.6,
-        0.8
+        1,
+        0
       ],
-      "label": "长湖与石桥",
-      "labelEn": "Long lake and stone bridge",
-      "note": "西临长湖，石驳岸、石桥与临湖平台。",
-      "noteEn": "The long lake to the west with stone embankment and bridge."
+      "label": "「鉴园」匾额",
+      "labelEn": "Jianyuan Plaque",
+      "note": "南檐下悬深蓝底金字繁体右起「園鑑」匾额。",
+      "noteEn": "Deep-indigo gold-lettered traditional plaque reading Jianyuan."
+    },
+    {
+      "pos": [
+        13.8,
+        8.8,
+        -11.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "二层芳晖楼",
+      "labelEn": "Two-Story Fanghui Lou",
+      "note": "东北隅重檐楼阁，倚东侧宫墙俯瞰园内水院。",
+      "noteEn": "Two-story double-eave tower bordering the east palace wall."
+    },
+    {
+      "pos": [
+        -12.8,
+        4.6,
+        12.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "西南观湖方亭",
+      "labelEn": "SW Lakeside Square Pavilion",
+      "note": "紧邻长湖驳岸的攒尖顶方亭，与石桥成对景。",
+      "noteEn": "Square pyramid-roof pavilion overlooking the western lake bridge."
+    },
+    {
+      "pos": [
+        -21.4,
+        1.3,
+        5.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "西侧单孔石拱桥",
+      "labelEn": "West Inlet Marble Bridge",
+      "note": "汉白玉石拱桥跨越长湖水口串联对岸。",
+      "noteEn": "White-marble arch bridge spanning the western Changhu inlet."
     }
   ],
   "jianbiting": [
@@ -4834,199 +4930,247 @@
   "chunzezhai": [
     {
       "pos": [
-        -12,
-        4,
-        6
+        -8.0,
+        6.2,
+        -2.5
       ],
       "norm": [
         0,
-        0.6,
-        0.8
+        1,
+        0
       ],
-      "label": "春泽斋正殿",
-      "labelEn": "Chunze Zhai main hall",
-      "note": "面阔七间，前后抱厦，悬春泽斋匾。",
-      "noteEn": "Seven-bay main hall with front and rear porches."
+      "label": "七间春泽斋正殿",
+      "labelEn": "Chunze Zhai Main Hall",
+      "note": "面阔七间，北接五间后抱厦、南接三间前抱厦。",
+      "noteEn": "Seven-bay main hall with 3-bay front and 5-bay rear porches."
     },
     {
       "pos": [
-        -4,
-        6,
-        3
+        -8.0,
+        4.03,
+        5.65
       ],
       "norm": [
         0,
-        0.6,
-        0.8
+        0,
+        1
+      ],
+      "label": "「齋澤春」金字匾",
+      "labelEn": "Chunze Zhai Plaque",
+      "note": "前抱厦檐下蓝底金字繁体右起匾额。",
+      "noteEn": "Gilded indigo plaque inscribed right-to-left under the front porch eaves."
+    },
+    {
+      "pos": [
+        14.8,
+        4.5,
+        8.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
       ],
       "label": "水心榭",
       "labelEn": "Shuixin Xie",
-      "note": "临水亭榭，园区南侧池上。",
-      "noteEn": "Waterside pavilion over the southern pond."
+      "note": "南临清池的三间卷棚顶水榭，经石桥连南岸。",
+      "noteEn": "Waterside 3-bay rolled-ridge pavilion overlooking the south pond."
     },
     {
       "pos": [
-        4,
-        8,
+        22.8,
+        4.8,
+        -5.5
+      ],
+      "norm": [
+        0,
+        1,
         0
       ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "畅惠轩与香沜",
-      "labelEn": "Changhui Xuan and Xiangpan",
-      "note": "主院两侧轩馆。",
-      "noteEn": "Halls flanking the main courtyard."
+      "label": "东侧六方亭",
+      "labelEn": "East Hexagonal Pavilion",
+      "note": "六柱六脊攒尖亭，呼应志书「四方、六方亭」形制。",
+      "noteEn": "Six-sided pavilion echoing the hexagonal pavilion recorded in the gazetteer."
     },
     {
       "pos": [
-        12,
-        10,
-        -3
+        14.8,
+        1.8,
+        18.6
       ],
       "norm": [
         0,
-        0.6,
-        0.8
+        1,
+        0
       ],
-      "label": "四方、六方与十字亭",
-      "labelEn": "Square, hexagonal and cross pavilions",
-      "note": "园中三座不同形制的亭。",
-      "noteEn": "Three pavilions of distinct plan forms in the garden."
+      "label": "南向汉白玉石拱桥",
+      "labelEn": "South Marble Arch Bridge",
+      "note": "单孔石桥跨越清池衔接南岸。",
+      "noteEn": "Single-arch white-marble bridge spanning the south clear pond."
     }
   ],
   "shengdongshi": [
     {
       "pos": [
-        -12,
-        4,
-        6
+        0.0,
+        6.0,
+        -0.8
       ],
       "norm": [
         0,
-        0.6,
-        0.8
-      ],
-      "label": "生冬室正殿",
-      "labelEn": "Shengdong Shi main hall",
-      "note": "园区主体殿宇，前身含淳堂。",
-      "noteEn": "Main hall of the precinct, formerly Hanchun Tang."
-    },
-    {
-      "pos": [
-        -4,
-        6,
-        3
-      ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "卧云轩小岛",
-      "labelEn": "Woyun Xuan islet",
-      "note": "南侧池中小岛，以石桥相连。",
-      "noteEn": "Islet in the southern pond linked by a stone bridge."
-    },
-    {
-      "pos": [
-        4,
-        8,
+        1,
         0
       ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "菡萏榭",
-      "labelEn": "Handan Xie",
-      "note": "临荷池的水榭。",
-      "noteEn": "Waterside pavilion facing the lotus pond."
+      "label": "五间生冬室主殿",
+      "labelEn": "Shengdong Shi Main Hall",
+      "note": "坐北朝南五间歇山顶殿宇，列汉白玉须弥座。",
+      "noteEn": "South-facing 5-bay hall on a white-marble Xumizuo platform."
     },
     {
       "pos": [
-        12,
-        10,
-        -3
+        0.0,
+        4.33,
+        3.12
       ],
       "norm": [
         0,
-        0.6,
-        0.8
+        0,
+        1
       ],
-      "label": "曲廊与院落",
-      "labelEn": "Winding corridors and courtyards",
-      "note": "76座341间的重重院落与游廊。",
-      "noteEn": "Layered courtyards and corridors among 76 buildings."
+      "label": "「室冬生」金字匾",
+      "labelEn": "Shengdong Shi Plaque",
+      "note": "檐下蓝底金字繁体右起「室冬生」匾额。",
+      "noteEn": "Gilded indigo plaque inscribed right-to-left under the main eaves."
+    },
+    {
+      "pos": [
+        0.0,
+        5.8,
+        -13.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "后排明善堂",
+      "labelEn": "Mingshan Tang Rear Hall",
+      "note": "北进五间主堂，与前殿围合重院格局。",
+      "noteEn": "Rear 5-bay hall framing the layered winter courtyard."
+    },
+    {
+      "pos": [
+        -16.2,
+        4.2,
+        7.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "西岸菡萏榭",
+      "labelEn": "Handan Xie Pavilion",
+      "note": "南池西侧三间卷棚顶临水赏荷榭。",
+      "noteEn": "Waterside 3-bay rolled-ridge lotus-viewing pavilion."
+    },
+    {
+      "pos": [
+        0.0,
+        1.8,
+        15.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "跨池石拱桥与南岛",
+      "labelEn": "Marble Bridge & South Islet",
+      "note": "单孔汉白玉石拱桥连通池南敞厅小岛。",
+      "noteEn": "Single-arch marble bridge linking the complex to the south islet hall."
     }
   ],
   "songfenglouyue": [
     {
       "pos": [
-        -12,
-        4,
-        6
+        -5.5,
+        5.6,
+        -3.2
       ],
       "norm": [
         0,
-        0.6,
-        0.8
-      ],
-      "label": "松风萝月堂",
-      "labelEn": "Songfeng Luoyue hall",
-      "note": "临湖三间敞轩，覆灰瓦卷棚顶。",
-      "noteEn": "Three-bay lakeside hall under a grey rolled-ridge roof."
-    },
-    {
-      "pos": [
-        -4,
-        6,
-        3
-      ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "眺吟楼",
-      "labelEn": "Tiaoyin Lou",
-      "note": "临湖二层小楼。",
-      "noteEn": "Two-storey pavilion by the lake."
-    },
-    {
-      "pos": [
-        4,
-        8,
+        1,
         0
       ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "后湖湖面",
-      "labelEn": "Rear lake",
-      "note": "后湖开阔水面，波光与荷蒲。",
-      "noteEn": "The broad rear lake with shimmering water."
+      "label": "松风萝月堂",
+      "labelEn": "Songfeng Luoyue Hall",
+      "note": "后湖北岸三间卷棚顶临湖敞轩。",
+      "noteEn": "Three-bay rolled-ridge lakeside hall on the north bank."
     },
     {
       "pos": [
-        12,
-        10,
-        -3
+        -5.5,
+        4.2,
+        0.1
       ],
       "norm": [
         0,
-        0.6,
-        0.8
+        0,
+        1
       ],
-      "label": "湖岸垂柳古松",
-      "labelEn": "Lakeside willows and pines",
-      "note": "岸边垂柳、古松与湖石驳岸。",
-      "noteEn": "Willows, pines and rock embankments along the shore."
+      "label": "「月蘿風松」金字匾",
+      "labelEn": "Songfeng Luoyue Plaque",
+      "note": "檐下蓝底金字繁体右起「月蘿風松」匾额。",
+      "noteEn": "Gilded indigo plaque inscribed right-to-left under the lakeside eaves."
+    },
+    {
+      "pos": [
+        11.5,
+        8.6,
+        -5.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "二层眺吟楼",
+      "labelEn": "Two-Story Tiaoyin Lou",
+      "note": "东侧重檐二层观湖小楼，经游廊与主堂相连。",
+      "noteEn": "Flanking two-story lake-viewing tower connected by covered veranda."
+    },
+    {
+      "pos": [
+        -5.5,
+        1.0,
+        4.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "木构临湖船埠",
+      "labelEn": "Stepped Timber Boat Dock",
+      "note": "向南探入后湖的层级木构码头。",
+      "noteEn": "Stepped wooden jetty extending south into the rear lake."
+    },
+    {
+      "pos": [
+        -15.5,
+        1.6,
+        4.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "西岸石拱桥与方亭",
+      "labelEn": "West Bridge & Islet Pavilion",
+      "note": "单孔石桥衔接湖西小岛攒尖方亭。",
+      "noteEn": "Arched marble bridge joining the west islet square pavilion."
     }
   ],
   "zhanqingxuan": [
@@ -5683,6 +5827,678 @@
       "labelEn": "Arched Marble Bridge",
       "note": "连接前景花岛与主水台西岸。",
       "noteEn": "Arched white-marble bridge joining the west flower islet to the main terrace."
+    }
+  ],
+  "luosipaifang": [
+    {
+      "pos": [
+        0.0,
+        6.4,
+        0.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "中央凯旋门主券",
+      "labelEn": "Central Triumphal Arch",
+      "note": "高大汉白玉圆券洞与拱心石构造，贯通东西主石道。",
+      "noteEn": "Tall carved white-marble semicircular central arch with projecting keystone."
+    },
+    {
+      "pos": [
+        -2.65,
+        3.8,
+        0.6
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "旋卷浮雕壁柱",
+      "labelEn": "Spiral Relief Pilaster",
+      "note": "双侧壁柱饰螺旋缠绕带状浮雕，呼应「螺丝牌坊」俗称。",
+      "noteEn": "Paired pilasters accented with helical relief ribs echoing the gateway's colloquial name."
+    },
+    {
+      "pos": [
+        0.0,
+        10.2,
+        0.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "扇形贝壳冠饰",
+      "labelEn": "Carved Scallop-Shell Crest",
+      "note": "顶部巴洛克卷涡山花中央饰立体放射状汉白玉贝壳浮雕。",
+      "noteEn": "Radiating three-dimensional marble scallop-shell ornament crowning the Baroque attic."
+    },
+    {
+      "pos": [
+        6.65,
+        6.0,
+        0.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "柱顶石刻花瓶",
+      "labelEn": "Baroque Stone Urn Finial",
+      "note": "各墩柱顶均置巴洛克式汉白玉瓶颈宝顶装饰。",
+      "noteEn": "Carved marble Baroque urn/vase finials crowning the gateway piers."
+    },
+    {
+      "pos": [
+        11.2,
+        0.5,
+        12.4
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "对称荷花池",
+      "labelEn": "Flanking Lotus Pool",
+      "note": "门前石道两侧对称布置汉白玉池沿荷花水池。",
+      "noteEn": "Symmetrical marble-rimmed lotus ponds flanking the approach avenue."
+    }
+  ],
+  "xianfaqiang": [
+    {
+      "pos": [
+        -16.2,
+        8.6,
+        -10.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "首排八字透视墙",
+      "labelEn": "First Pair of Splayed Walls",
+      "note": "共七对左右对称八字形断墙的第一排，向西张开导入视线。",
+      "noteEn": "First of seven symmetrical pairs of splayed masonry viewing walls."
+    },
+    {
+      "pos": [
+        0.6,
+        5.2,
+        9.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "外侧砖砌扶壁",
+      "labelEn": "Exterior Brick Buttresses",
+      "note": "南侧背立面展示清代红灰砖墙体与竖向扶壁支撑结构。",
+      "noteEn": "Vertical masonry buttresses reinforcing the rear side of the screen walls."
+    },
+    {
+      "pos": [
+        7.8,
+        5.0,
+        -7.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "欧式街景油画屏",
+      "labelEn": "Perspective Street Mural Panel",
+      "note": "内壁嵌无文字欧式古典拱廊立面彩绘，形成焦点透视纵深。",
+      "noteEn": "Text-free painted classical European facade panel facing the central corridor."
+    },
+    {
+      "pos": [
+        33.5,
+        8.5,
+        0.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "东端封口大墙",
+      "labelEn": "Rear Closing Backdrop Wall",
+      "note": "高大收口壁面绘远方穹顶教堂与柱廊通景，完成空间错觉。",
+      "noteEn": "Tall closing facade painted with a distant domed basilica and receding colonnade."
+    },
+    {
+      "pos": [
+        -22.6,
+        0.8,
+        0.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "方河驳岸与石阶",
+      "labelEn": "Fanghe Quay & Viewing Steps",
+      "note": "西临方河汉白玉驳岸与望柱石阶，呼应隔水东望线法画视角。",
+      "noteEn": "White-marble quay wall and steps descending to the Square River canal."
+    }
+  ],
+  "zhonghetang": [
+    {
+      "pos": [
+        0.0,
+        6.2,
+        -1.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "五间歇山顶主殿",
+      "labelEn": "Five-Bay Main Hall",
+      "note": "坐北朝南，置汉白玉须弥座台基与绿琉璃剪边灰瓦顶。",
+      "noteEn": "South-facing 5-bay hip-and-gable hall on a white-marble Xumizuo platform."
+    },
+    {
+      "pos": [
+        0.0,
+        4.72,
+        2.92
+      ],
+      "norm": [
+        0,
+        0,
+        1
+      ],
+      "label": "「堂和中」金字匾",
+      "labelEn": "Zhonghe Tang Plaque",
+      "note": "檐下蓝底金字繁体右起「堂和中」御题匾额。",
+      "noteEn": "Gilded indigo plaque inscribed right-to-left in Traditional Chinese under the eaves."
+    },
+    {
+      "pos": [
+        0.0,
+        13.5,
+        -21.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "寿山巅攒尖方亭",
+      "labelEn": "Shoushan Summit Pavilion",
+      "note": "背倚主殿北侧寿山叠石峰巅，扼宫门区中轴收尾。",
+      "noteEn": "Square viewing pavilion crowning Shoushan Hill on the north axis."
+    },
+    {
+      "pos": [
+        13.6,
+        4.6,
+        4.5
+      ],
+      "norm": [
+        1,
+        1,
+        0
+      ],
+      "label": "东侧三间配殿",
+      "labelEn": "East Side Hall",
+      "note": "与西配殿对称围合主殿前礼仪庭院。",
+      "noteEn": "Symmetrical east wing enclosing the ceremonial courtyard."
+    },
+    {
+      "pos": [
+        0.0,
+        4.4,
+        18.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "南向垂花二门",
+      "labelEn": "South Gatehouse",
+      "note": "三间卷棚顶门楼，承接迎晖殿北行中轴。",
+      "noteEn": "Three-bay rolled-ridge gatehouse leading north from Yinghui Hall."
+    }
+  ],
+  "lvmanxuan": [
+    {
+      "pos": [
+        -1.8,
+        5.8,
+        3.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "转角殿五间绿满轩",
+      "labelEn": "5-Bay Corner-Turning Hall",
+      "note": "北岛正殿为 L 形转角殿五间（南向三间折北转二间），灰瓦绿琉璃剪边卷棚顶。",
+      "noteEn": "L-shaped 5-bay corner-turning main hall (3 south bays turning north into 2 bays) with rolled-ridge emerald-trimmed roof."
+    },
+    {
+      "pos": [
+        -0.5,
+        3.86,
+        8.25
+      ],
+      "norm": [
+        0,
+        0,
+        1
+      ],
+      "label": "「軒滿綠」金字匾",
+      "labelEn": "Lvman Xuan Plaque",
+      "note": "南向主檐下悬蓝底金字繁体右起「軒滿綠」匾额。",
+      "noteEn": "Gilded indigo plaque inscribed right-to-left beneath the south eaves."
+    },
+    {
+      "pos": [
+        9.8,
+        4.9,
+        -8.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "东北三间敞厅「皎镜涵空」",
+      "labelEn": "NE Open Hall Jiaojing Hankong",
+      "note": "坐北朝南通透三间敞厅，外檐悬「空涵鏡皎」匾，与主殿经东侧游廊相连。",
+      "noteEn": "Airy 3-bay open-sided pavilion hall inscribed Jiaojing Hankong, linked to the main hall by the east veranda."
+    },
+    {
+      "pos": [
+        -10.8,
+        4.5,
+        -8.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "西北双连亭「袭矩亭」",
+      "labelEn": "NW Twin-Linked Xiju Ting",
+      "note": "双座攒尖顶相连之「袭矩亭」（样式雷图作「袭炬亭」），西连主殿北翼游廊。",
+      "noteEn": "Double-square twin-linked pyramidal pavilion (Xiju Ting) connected to the main hall’s north wing."
+    },
+    {
+      "pos": [
+        -14.5,
+        1.5,
+        -19.4
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "西北木桥",
+      "labelEn": "NW Timber Bridge",
+      "note": "自袭矩亭西北跨北侧水道通北岸，过桥可望含晖楼「排青幌」城关。",
+      "noteEn": "Dark-timber pier bridge with red railings spanning the north channel toward Hanhui Lou’s Paiqinghuang gate."
+    }
+  ],
+  "zhaoliangxie": [
+    {
+      "pos": [
+        -3.5,
+        5.4,
+        -2.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "三间临水水榭",
+      "labelEn": "Waterside Main Pavilion",
+      "note": "坐落汉白玉须弥座水台上的卷棚顶纳凉水榭。",
+      "noteEn": "Three-bay rolled-ridge pavilion on a white-marble water terrace."
+    },
+    {
+      "pos": [
+        -3.5,
+        4.12,
+        1.02
+      ],
+      "norm": [
+        0,
+        0,
+        1
+      ],
+      "label": "「榭涼招」金字匾",
+      "labelEn": "Zhaoliang Xie Plaque",
+      "note": "檐下蓝底金字繁体右起「榭涼招」匾额。",
+      "noteEn": "Gilded indigo plaque inscribed right-to-left under the waterside eaves."
+    },
+    {
+      "pos": [
+        -3.5,
+        1.0,
+        5.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "层级木构船埠",
+      "labelEn": "Stepped Timber Boat Dock",
+      "note": "向南探入荷塘水面，供舟楫停靠登岸。",
+      "noteEn": "Stepped wooden jetty extending south into the lotus water."
+    },
+    {
+      "pos": [
+        10.6,
+        4.5,
+        -1.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "东侧观景方亭",
+      "labelEn": "East Viewing Pavilion",
+      "note": "经游廊与主榭相连，东望石拱桥水面。",
+      "noteEn": "Square pavilion linked by covered veranda overlooking the east bridge."
+    },
+    {
+      "pos": [
+        19.4,
+        1.5,
+        -2.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "东岸单孔石拱桥",
+      "labelEn": "East Marble Bridge",
+      "note": "单孔汉白玉拱桥衔接东岸堤道。",
+      "noteEn": "Single-arch white-marble bridge connecting the east bank."
+    }
+  ],
+  "hanhuilou": [
+    {
+      "pos": [
+        0.0,
+        10.6,
+        -8.6
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "上下各七间含晖楼",
+      "labelEn": "7-Bay Two-Story Hanhui Lou",
+      "note": "据 2017 文脉研究重构：坐北朝南上下各七间二层重檐歇山顶主楼，立于汉白玉须弥座之上。",
+      "noteEn": "Rebuilt per the 2017 survey: south-facing double-eave tower with 7 bays on both floors above a marble Xumizuo plinth."
+    },
+    {
+      "pos": [
+        0.0,
+        4.44,
+        -4.14
+      ],
+      "norm": [
+        0,
+        0,
+        1
+      ],
+      "label": "「樓暉含」金字匾",
+      "labelEn": "Hanhui Lou Plaque",
+      "note": "底层檐下蓝底金字繁体右起「樓暉含」匾额。",
+      "noteEn": "Gilded indigo plaque inscribed right-to-left under the ground-floor eaves."
+    },
+    {
+      "pos": [
+        0.0,
+        1.3,
+        4.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "月台与撒马道",
+      "labelEn": "Moon Terrace & Samadao",
+      "note": "楼前宽阔月台与撒马道射圃，嘉庆、道光、咸丰三朝骑射与元宵观灯之地。",
+      "noteEn": "Broad moon terrace and Samadao archery ground used for imperial riding, archery, and Lantern Festival banquets."
+    },
+    {
+      "pos": [
+        -16.8,
+        4.6,
+        -22.0
+      ],
+      "norm": [
+        -1,
+        1,
+        0
+      ],
+      "label": "后院五间西配殿",
+      "labelEn": "Rear 5-Bay West Wing",
+      "note": "后院东西配殿各五间（卷棚顶），经连廊与主楼北侧相通。",
+      "noteEn": "One of the symmetrical 5-bay rolled-ridge wings framing the rear courtyard."
+    },
+    {
+      "pos": [
+        0.0,
+        5.6,
+        10.8
+      ],
+      "norm": [
+        0,
+        1,
+        1
+      ],
+      "label": "南城关「排青幌 / 护松扉」",
+      "labelEn": "South Pass Gate (Husongfei)",
+      "note": "砖石城关上建三间歇山门楼；北面石匾「排青幌」、南面石匾「护松扉」，均为嘉庆御书。",
+      "noteEn": "Masonry pass gate topped by a 3-bay pavilion with Jiaqing-inscribed stone plaques facing north (Paiqinghuang) and south (Husongfei)."
+    },
+    {
+      "pos": [
+        24.5,
+        3.6,
+        -11.0
+      ],
+      "norm": [
+        1,
+        1,
+        0
+      ],
+      "label": "东向「环翠门」",
+      "labelEn": "East Huancui Gate",
+      "note": "嵌于东侧围墙的一间门楼，文献载东门名「环翠门」。",
+      "noteEn": "Single-bay gate piercing the east enclosure wall, historically recorded as Huancui Gate."
+    }
+  ],
+  "yanshousi": [
+    {
+      "pos": [
+        0.0,
+        6.2,
+        -4.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "五间歇山顶大殿",
+      "labelEn": "Five-Bay Main Temple Hall",
+      "note": "坐落汉白玉须弥座台基上的灰瓦绿剪边皇家佛殿。",
+      "noteEn": "Five-bay hip-and-gable Buddhist hall on a marble Xumizuo terrace."
+    },
+    {
+      "pos": [
+        0.0,
+        4.77,
+        0.02
+      ],
+      "norm": [
+        0,
+        0,
+        1
+      ],
+      "label": "「寺壽延」金字匾",
+      "labelEn": "Yanshou Si Plaque",
+      "note": "大殿檐下蓝底金字繁体右起「寺壽延」匾额。",
+      "noteEn": "Gilded indigo plaque inscribed right-to-left under the main eaves."
+    },
+    {
+      "pos": [
+        0.0,
+        1.8,
+        5.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "中庭鎏金青铜香炉",
+      "labelEn": "Bronze Incense Burner",
+      "note": "位于大殿前中轴石台上的祭祀香炉。",
+      "noteEn": "Gilded bronze incense burner centered on the marble axial axis."
+    },
+    {
+      "pos": [
+        10.2,
+        4.5,
+        12.6
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "钟鼓攒尖方亭",
+      "labelEn": "Bell & Drum Pavilions",
+      "note": "前院东西对称的攒尖方亭。",
+      "noteEn": "Symmetric square pyramid-roof bell and drum pavilions."
+    },
+    {
+      "pos": [
+        -24.5,
+        4.8,
+        8.5
+      ],
+      "norm": [
+        -1,
+        1,
+        0
+      ],
+      "label": "墙外修竹林",
+      "labelEn": "Exterior Bamboo Groves",
+      "note": "呼应延寿寺别称「竹林院」的茂密翠竹。",
+      "noteEn": "Dense bamboo groves echoing the temple's Zhulin Yuan title."
+    }
+  ],
+  "zhuangyanfajie": [
+    {
+      "pos": [
+        0.0,
+        4.8,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "方亭式山门",
+      "labelEn": "Square-Pavilion Mountain Gate",
+      "note": "见方约 3.52 米的攒尖方亭式寺门，扼南向中轴。",
+      "noteEn": "Distinctive 3.52 m square-pavilion gate anchoring the south axis."
+    },
+    {
+      "pos": [
+        0.0,
+        3.94,
+        11.35
+      ],
+      "norm": [
+        0,
+        0,
+        1
+      ],
+      "label": "「界法嚴莊」金字匾",
+      "labelEn": "Zhuangyan Fajie Plaque",
+      "note": "山门额悬蓝底金字繁体右起「界法嚴莊」匾额。",
+      "noteEn": "Gilded indigo plaque inscribed right-to-left above the gate entrance."
+    },
+    {
+      "pos": [
+        0.0,
+        6.2,
+        -5.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "内院三间佛殿",
+      "labelEn": "Inner Three-Bay Hall",
+      "note": "坐北朝南红墙合院中的核心佛殿。",
+      "noteEn": "Three-bay Buddhist main hall inside the red-walled courtyard."
+    },
+    {
+      "pos": [
+        8.8,
+        4.2,
+        1.8
+      ],
+      "norm": [
+        1,
+        1,
+        0
+      ],
+      "label": "东西卷棚配殿",
+      "labelEn": "Flanking Side Wings",
+      "note": "面向中庭青铜香炉对称布局的东西厢房。",
+      "noteEn": "Symmetrical side wings facing inward across the courtyard burner."
+    },
+    {
+      "pos": [
+        0.0,
+        1.6,
+        16.4
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "南向单孔石拱桥",
+      "labelEn": "South Marble Bridge",
+      "note": "跨三面环绕的荷池直通方亭山门。",
+      "noteEn": "Single-arch white-marble bridge crossing the south lotus pond to the gate."
     }
   ]
 }

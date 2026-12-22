@@ -33,13 +33,13 @@
           "/images/3d/zhengdaguangming-side.webp",
           "/images/3d/zhengdaguangming-oblique.webp"
         ],
-        "tool": "Blender 5.3.0 · 全院落参数化建模",
-        "toolEn": "Blender 5.3.0 · Full-courtyard parametric modeling",
-        "basis": "建筑与院落文献确证：圆明园四十景第一景前朝正殿，坐北朝南、面阔七间、进深五间、周围廊，悬雍正御书自右向左横书「正大光明」匾，前朝院落南向为二宫门「出入贤良门」（五间三启宫门）、东西列对称五间配殿、周绕朱红宫墙、北接寿山口与后湖（《钦定日下旧闻考》卷八十等）。据《圆明园四十景图咏》判读：主殿单檐灰瓦卷棚歇山大顶（无黄瓦、无尖脊）、南向凸出宽月台、三出陛垂带踏跺与中路云龙丹陛御路、中三间落地隔扇门配外四间槛窗、东西配殿卷棚灰瓦硬山与宫墙古松院落层次。样式雷图档转述（未见原图，1 营造尺 ≈ 0.32 m）：主殿通面阔 101.5 尺（32.48 m，明间 5.28 m / 次间 4.96 m / 梢尽间 4.32 m）、总进深 50 尺（16.00 m，含前后廊各 1.92 m）、檐柱高 16 尺（5.12 m）。建筑与周边环境推断（非实测，均写入 .glb 与参数化脚本）：主殿收山 1.15 m、上檐出挑 2.15 m、卷棚十檩举折脊高 Z ≈ 12.30 m、五踩重昂斗栱与三层汉白玉须弥座台基（高估 1.76 m）；周边院落环境已整体纳入 5.76 MB 无压缩 GLB（72 m × 74 m 深青砖墁地基底、中轴青石御道与十字甬路、五间出入贤良门、东西五间卷棚灰瓦配殿、四周 3.65 m 朱红宫墙与北墙石门、庭院石池古松与后角古松共 8 株，具体配殿面阔/进深、院墙高度与植栽点位按清宫前朝官式权衡推断）。采用纯自绘贴图与程序化 PBR，脚本 scripts/3d/zhengdaguangming/ 可完全复现。",
+        "tool": "Blender 5.3.1 · 全院落拟真 PBR 精模 v0.5",
+        "toolEn": "Blender 5.3.1 · Photorealistic PBR Compound v0.5",
+        "basis": "建筑与院落文献确证：圆明园四十景第一景前朝正殿，坐北朝南、面阔七间、进深五间、周围廊，悬雍正御书自右向左横书「正大光明」匾，前朝院落南向为二宫门「出入贤良门」（五间三启宫门）、东西列对称五间配殿、周绕朱红宫墙、北接寿山口与后湖（《钦定日下旧闻考》卷八十等）。据《圆明园四十景图咏》判读：主殿单檐灰瓦卷棚歇山大顶（无黄瓦、无尖脊）、南向凸出宽月台、三出陛垂带踏跺与中路云龙丹陛御路、中三间落地隔扇门配外四间槛窗。样式雷图档转述（1 营造尺 ≈ 0.32 m）：主殿通面阔 101.5 尺（32.48 m）、总进深 50 尺（16.00 m）、檐柱高 16 尺（5.12 m）。v0.5 拟真化三维升级（7.94 MB 无压缩 glTF 2.0，91,094 三角面）：全面补齐 30 张 glTF 原生 PBR 贴图（反照率 / 法线 / 粗糙度，覆盖青砖墁地、青石御道、朱红粉墙、朱红漆柱、青灰筒瓦、干摆磨砖、汉白玉、丹陛浮雕与松皮松针）、自动世界空间盒状 UV、55,170 顶点 BVH 半球射线投射 AO（COLOR_0）；升级东西配殿和玺彩画/斗栱/檐椽/墀头/博风板与悬鱼、出入贤良门右起「門良賢入出」匾额及 3D 鎏金门钉与铺首衔环、汉白玉八角树池与 8 株多枝层叠古松。脚本 scripts/3d/zhengdaguangming/ 可完全复现。",
         "license": "CC BY-SA 4.0",
         "camera": "325deg 68deg 92m",
         "target": "0m 4.5m 19m",
-        "basisEn": "Documented court hall: First of the Forty Views, a 7-bay by 5-bay wrap-veranda hall facing south with Yongzheng's \"Zhengda Guangming\" plaque (inscribed right-to-left), fronted by the 5-bay Churu Xianliang Gate, symmetrical 5-bay east/west side halls, vermilion walls, and rear Shoushan Hill (Qinding Rixia Jiuwen Kao, juan 80). Per Forty Views of the Yuanmingyuan painting: single-eave grey-tile rolled-ridge hip-and-gable roof, wide terrace, three flights of marble steps with dragon ramp, lattice doors/windows, and pine courtyard. Yangshi Lei secondary citation (~0.32 m/chi): 32.48 m frontage, 16.00 m depth, 5.12 m eaves columns. Inferred in this 5.76 MB uncompressed GLB: ridge height ~12.30 m, 3-tier marble Sumeru terrace (~1.76 m), 72 m x 74 m brick court, walls, and pines per Qing imperial court standards; reproducible via scripts/3d/zhengdaguangming/."
+        "basisEn": "Documented court hall: First of the Forty Views, a 7-bay by 5-bay wrap-veranda hall facing south with Yongzheng’s \"Zhengda Guangming\" plaque (right-to-left), fronted by the 5-bay Churu Xianliang Gate, symmetrical 5-bay side halls, vermilion walls, and rear Shoushan Hill (Qinding Rixia Jiuwen Kao, juan 80). Per Forty Views of the Yuanmingyuan: single-eave gray-tile rolled-ridge hip-and-gable roof, wide terrace, three marble stairs with dragon ramp, lattice doors/windows, and pine courtyard. Yangshi Lei secondary citation (~0.32 m/chi): 32.48 m frontage, 16.00 m depth, 5.12 m eave columns. v0.5 photorealistic 3D upgrade (7.94 MB uncompressed glTF 2.0, 91,094 triangles): 30 glTF-native PBR textures (albedo, tangent-space normal, and roughness maps for brick court, bluestone road, cinnabar walls, lacquered timber, clay tiles, dressed brick, marble, dragon ramp, bark, and pine needles), world-space box UVs, 55,170-vertex BVH ray-cast ambient occlusion (COLOR_0), detailed side-hall Hexi beams/dougong/rafters/bargeboards/pendants, Churu Xianliang Gate gilded door studs and plaque, octagonal marble planters, and 8 multi-limb sculpted ancient pines. Reproducible via scripts/3d/zhengdaguangming/."
       },
       "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)"
     },
@@ -57,9 +57,9 @@
       "tier": "A",
       "image": "/images/restorations/qinzhengqinxian.webp",
       "thumb": "/images/thumbs/qinzhengqinxian.webp",
-      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 写实精绘",
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini photorealistic render",
-      "prompt": "以 Blender 5.3.1 圆明园勤政亲贤全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清乾隆盛期初秋晴午的圆明园外朝听政核心院落（正大光明殿之东）——中景坐北朝南五间单檐青灰筒瓦卷棚歇山顶「勤政亲贤殿」（平滑圆弧卷棚脊、无黄瓦、无尖脊），朱红柱廊与青绿和玺彩画额枋，明间悬石青地鎏金自右向左横书「勤政亲贤」匾，立于二层汉白玉须弥座、三出陛云龙丹陛御路之上；南向三间卷棚灰瓦「勤政门」、东西对称三间配殿与五间北殿围合深青砖墁地古松庭院；东翼经灰瓦游廊通向三间临水「飞云轩」，东侧碧绿水池水面明显低于青石驳岸，单孔汉白玉石拱桥横跨水面，岸边太湖叠石、古松垂柳与初秋微金银杏相映，远景衔接皇家园林疏林与淡黛京西西山，北京初秋晴午暖金斜阳写实古建摄影质感。",
+      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
+      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
+      "prompt": "以 1744 年《圆明园四十景图咏·勤政亲贤》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留左下长廊与红墙门楼、斜向展开的多进庭院与灰瓦红柱殿宇、右侧二层后楼、右后方跨池红栏拱桥、层叠青绿土山与远湖；淡染石绿水色；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
       "model3d": {
         "glb": "/models/qinzhengqinxian.glb",
         "hero": "/images/3d/qinzhengqinxian-hero.webp",
@@ -125,9 +125,9 @@
       "tier": "A",
       "image": "/images/restorations/louyuekaiyun.webp",
       "thumb": "/images/thumbs/louyuekaiyun.webp",
-      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 写实精绘",
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini photorealistic render",
-      "prompt": "以 Blender 5.3.1 圆明园镂月开云（牡丹台）全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清乾隆盛期暮春牡丹盛放晴日的后湖东南岸「镂月开云」——中景坐北朝南三间单檐青灰筒瓦卷棚歇山顶「镂月开云殿」，通体采用不施丹雘的温润金丝楠木柱廊与菱花隔扇门窗，明间檐下悬石青地鎏金自右向左横书「镂月开云」匾，两侧配一间灰瓦耳房、后承三间「纪恩堂」，西侧经金丝楠木曲廊连至临水方形小轩；殿前筑两层错落汉白玉石砌「牡丹台」花台，密植盛开红、粉、白、鹅黄各色暮春牡丹；前景与左侧为明显低于青石驳岸的后湖碧绿清波，左下方跨水架设优雅单孔汉白玉石拱桥，岸畔修竹翠柳、古松太湖石掩映，远景承接晚春浓绿园林树海与淡青京西西山，北京暮春晴午暖金斜阳写实古建摄影质感。",
+      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
+      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
+      "prompt": "以 1744 年《圆明园四十景图咏·镂月开云》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留前景红栏木桥、繁盛粉白鹅黄牡丹花台、蓝色琉璃剪边敞殿、古松掩映的后院殿宇、左山后露出的重檐小亭以及淡绿烟波远山；淡染石绿水色；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
       "model3d": {
         "glb": "/models/louyuekaiyun.glb",
         "hero": "/images/3d/louyuekaiyun-hero.webp",
@@ -287,9 +287,9 @@
       "tier": "A",
       "image": "/images/restorations/xinghuachunguan.webp",
       "thumb": "/images/thumbs/xinghuachunguan.webp",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photorealistic render",
-      "prompt": "以 Blender 5.3.1 圆明园杏花春馆全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清乾隆九年（1744）仲春盛花晴午的圆明园后湖西北角杏花春馆——四面土山环抱、东西两面临湖，由山亭迤逦而入；中轴高台立重檐四方亭杏花春馆，檐下悬雍正御书右起「杏花春馆」匾；北为五间前后抱厦青灰筒瓦春雨轩；西院杏花村茅舍与土地祠，馆前菜圃畦垄杂莳蔬蓏、水井辘轳；东为镜水斋、西为翠微堂，南山得树亭与屏岩城关；矮屋疏篱、纸窗木榻，环植文杏数百株、春深花发烂然如霞，临湖垂柳、青石驳岸，远接后湖与淡黛西山，北京仲春晴午 15.0° 暖阳写实古建纪实摄影质感。",
+      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
+      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
+      "prompt": "以 1744 年《圆明园四十景图咏·杏花春馆》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留右侧高耸青绿山峦与山巅城关松林、山腰小亭、谷地畦垄菜圃与粉色杏花林、村野民舍、右下角小方亭、前景跨溪石阶桥与左侧开阔远湖；淡染石绿水色；去除全部收藏印章、题诗落款、画框与伪字。",
       "model3d": {
         "glb": "/models/xinghuachunguan.glb",
         "hero": "/images/3d/xinghuachunguan-hero.webp",
@@ -316,8 +316,8 @@
       "status": "done",
       "tier": "A",
       "ref": "《圆明园四十景图咏》绢本彩绘·坦坦荡荡",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园坦坦荡荡全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的圆明园坦坦荡荡——陆地庭院围合之中，中部为扁方形金鱼池，池水低于青石驳岸，朱红金鱼成群戏于清波；池北正中高台大殿坐北朝南，面阔五间，青灰筒瓦歇山顶，朱柱彩画，檐下悬御书右起「月霁风光」匾；池南正中为「素心堂」，面阔三间硬山青瓦，檐下悬右起「堂心素」匾；池畔东西设彩画游廊与石平桥，院中点缀太湖假山、古松碧槐与方砖墁地，短墙围合，院外古柳成行，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
+      "prompt": "以 1744 年《圆明园四十景图咏·坦坦荡荡》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留中央白墙围合庭院中的矩形金鱼池与池角太湖石、北侧台基上的素心堂及左上角重檐方亭、南侧临湖长殿、东侧配亭与院门、右下红栏石桥及垂柳桃花；淡染石绿水色托出暖赭绢地与层叠远山；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
       "image": "/images/restorations/tantandangdang.webp",
       "thumb": "/images/thumbs/tantandangdang.webp",
       "refEn": "Forty Views of the Yuanmingyuan · Tantan Dangdang plate",
@@ -335,7 +335,7 @@
         "basisEn": "One of the Forty Views inspired by \"royal path unobstructed\" and Zhou Dunyi's \"clear breeze and bright moon\", centered on a goldfish viewing pond. Southern courtyard paving textures, minor rockery shapes, and carpentry joinery inferred from the Forty Views of the Yuanmingyuan painting and Qing garden precedents.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)"
     },
     {
       "id": "ruguhanjin",
@@ -449,9 +449,9 @@
       "tier": "A",
       "image": "/images/restorations/wulingchunse.webp",
       "thumb": "/images/thumbs/wulingchunse.webp",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photorealistic render",
-      "prompt": "以 Blender 5.3.1 圆明园武陵春色全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清乾隆九年（1744）仲春桃花盛开的圆明园万方安和以北武陵春色——四面土山围合，一条桃花溪自东南山口经石洞桃花洞蜿蜒流入，夹岸数百步山桃盛开、落英缤纷；溪上单孔石桥，溪北山谷台地建三间青灰筒瓦桃花坞，坞西清水濯缨，再西稍北三间桃源深处，坞东绾春轩、东北品诗堂；溪东清秀亭、西清会亭；南麓游廊合围成院，中有五间硬山全碧堂与五间天君泰然殿，东南小隐栖迟亭；茅檐村舍、竹篱石径、松桃掩映，远山青黛，北京仲春晴午 16.0° 暖阳写实古建纪实摄影质感。",
+      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
+      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
+      "prompt": "以 1744 年《圆明园四十景图咏·武陵春色》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留重峦叠嶂的青绿土山与山脊松林、左下白墙灰瓦回廊院落与山径、中景清溪红栏平桥与桃花掩映草堂、右上黄竹篱院落亭榭与苍松垂柳、右下山间双小亭及淡蓝远峰；淡染石绿水色；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
       "model3d": {
         "glb": "/models/wulingchunse.glb",
         "hero": "/images/3d/wulingchunse-hero.webp",
@@ -480,9 +480,9 @@
       "image": "/images/restorations/shangaoshuichang.webp",
       "thumb": "/images/thumbs/shangaoshuichang.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘",
-      "model": "Blender 5.3.0 三维底稿 + Gemini 写实精绘",
-      "modelEn": "Blender 5.3.0 3D massing + Gemini photorealistic render",
-      "prompt": "以 Blender 5.3.0 山高水长全环境演武场三维渲染为严格同视角底稿精绘：西南高位鸟瞰圆明园西南隅日常山水演武格局——东侧九间两层卷棚歇山灰瓦引见楼（坐东朝西，无黄瓦），朱红柱廊、二层木栏杆、青绿彩画额枋与明间「長水高山」黑地金字匾额，立于青白石台基单路踏跺之上；楼前平衍青砖演武场与中轴青石御道直通西侧「前带河流」清波与三孔汉白玉拱桥，御道北侧立《教谕骑射碑》；楼后及南北两翼「后拥连岗」青草土坡与十二株苍劲古松掩映，远接京西秋日疏林与西山远岫，北京秋日午后纪实古建摄影质感。",
+      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
+      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
+      "prompt": "以 1744 年《圆明园四十景图咏·山高水长》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留斜向构图的九间两层灰瓦重楼、砖砌山墙与西侧石砌大月台、前敞开阔草坪演武场、错落递进的配殿回廊以及远山云雾与苍松桃花；淡染青绿与暖赭绢地；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
       "model3d": {
         "glb": "/models/shangaoshuichang.glb",
         "hero": "/images/3d/shangaoshuichang-hero.webp",
@@ -729,9 +729,9 @@
       "tier": "A",
       "image": "/images/restorations/shuimumingse.webp",
       "thumb": "/images/thumbs/shuimumingse.webp",
-      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 3.1 Flash Image 写实精绘",
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini 3.1 Flash Image render",
-      "prompt": "以 Blender 5.3.1 圆明园水木明瑟全环境三维渲染为严格同视角底稿精绘：东南高位三四分视角鸟瞰清乾隆年间盛夏的水木明瑟跨溪水法园林——画面正中三间四面出廊灰色筒瓦单檐歇山顶「水木明瑟殿」以双孔青石券洞骑溪跨水而建，栗红檐柱、苏式青绿彩画、暖白菱花隔扇窗，南明间檐下无遮挡高悬蓝底鎏金右起御书「瑟明木水」匾额与朱红御印；正殿东侧临水架设「泰西水法」深褐色湿木上击式水车，青铜传动横轴直贯东稍间驱动室内机械风扇，上方以架空木水槽承接叠石假山青石水闸与奔涌跌落的白色飞瀑；前景碧绿清澈的盛夏荷塘上，汉白玉单孔拱桥直通正殿青石月台，左侧低矮九曲石桥蜿蜒水上，盛夏碧荷红莲点缀波心；西侧临水草岸建三间灰瓦「水竹书屋」并借临水曲廊与正殿贯通；殿后修竹成林、两岸盛夏浓绿垂柳拂波、古松苍翠，远景无缝承接清代盛夏圆明园皇家林木与青黛京西西山，午后暖金斜阳写实建筑纪实摄影质感。",
+      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
+      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
+      "prompt": "以 1744 年《圆明园四十景图咏·水木明瑟》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留西北层峦苍松、东北溪涧梯田与山巅重檐亭、临水石砌台基长廊方亭、两座红栏平桥、左下红栏拱桥与书屋太湖石以及右下弧形石驳岸；淡染石绿水色区分溪塘与陆地；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
       "model3d": {
         "glb": "/models/shuimumingse.glb",
         "hero": "/images/3d/shuimumingse-hero.webp",
@@ -1026,9 +1026,9 @@
       "tier": "B",
       "image": "/images/restorations/pinghuqiuyue.webp",
       "thumb": "/images/thumbs/pinghuqiuyue.webp",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photorealistic render",
-      "prompt": "以 Blender 5.3.1 圆明园平湖秋月全环境三维渲染为严格同视角底稿精绘：东南高位三四分视角鸟瞰清乾隆九年（1744）中秋午后的圆明园平湖秋月——福海西北隅，三楹正宇坐北朝南临湖，青灰筒瓦卷棚歇山顶，前出廊，青绿旋子彩画、朱红檐柱，檐下悬雍正御书右起「平湖秋月」匾；正宇背倚土山、竹树蒙密，左右各架板桥曲廊以通步屐，桥下浅濑、朱栏曲折；西侧「流水音」小亭，东北出山口临河「花屿兰皋」，东南度桥「两峰插云」方亭，北有「君子轩」「藏密楼」二层小楼；湖面数十顷平阔如镜，天光云影一色，远岸蓬岛瑶台隐隐、西山双峰淡黛，岸边残荷芦花、丹枫黄栌点染，北京中秋午后 15.5° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
+      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
+      "prompt": "以 1744 年《圆明园四十景图咏·平湖秋月》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留铺展前方的辽阔平湖水面、左中临湖敞轩与白墙朱柱院落及后拥修竹林、远左红栏平桥与云雾后湖、右中三孔红栏拱桥与石砌高台上的重檐高亭以及柔缓青绿远山；淡染石绿水色；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
       "model3d": {
         "glb": "/models/pinghuqiuyue.glb",
         "hero": "/images/3d/pinghuqiuyue-hero.webp",
@@ -1253,9 +1253,9 @@
       "tier": "A",
       "image": "/images/restorations/zuoshilinliu.webp",
       "thumb": "/images/thumbs/zuoshilinliu.webp",
-      "model": "Blender 5.3.0 三维底稿 + Gemini 写实精绘",
-      "modelEn": "Blender 5.3.0 3D massing + Gemini photorealistic render",
-      "prompt": "以 Blender 5.3.0 坐石临流（兰亭流杯亭）全环境三维渲染为严格同视角底稿精绘：西南高位鸟瞰圆明园四十景曲水流觞文人溪山胜境——岛心矗立乾隆四十四年定制重檐八角攒尖兰亭，自然旧化青灰筒瓦配绿琉璃剪边、八角起翘垂脊与鎏金宝顶，下承八根青白刻字石柱（兰亭八柱）、亭心《曲水流觞图》巨型石屏与八角汉白玉须弥座台基，南檐悬黑漆鎏金右起「流臨石坐」御匾；亭畔曲折蜿蜒的汉白玉曲水流觞石渠清泉潺潺，西岸筑三间卷棚灰瓦临水书屋「抱朴草堂」，单孔汉白玉拱桥与三折曲桥跨越清溪；北西叠石峰林飞瀑泻入碧涧，亭畔茂林修竹、古松垂柳掩映，远衬园林瓦宇与淡黛西山，北京秋日午后纪实古建摄影质感。",
+      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
+      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
+      "prompt": "以 1744 年《圆明园四十景图咏·坐石临流》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留斜向贯穿的石铺买卖街与北端石城门楼、街西鳞次栉比的灰瓦铺面院落、街东白墙红窗皇家院落与临水楼阁、左侧溪涧红栏小桥与六角水亭、层叠青绿土山与前景湖水；淡染石绿水色；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
       "model3d": {
         "glb": "/models/zuoshilinliu.glb",
         "hero": "/images/3d/zuoshilinliu-hero.webp",
@@ -2750,13 +2750,13 @@
           "/images/3d/danhuaitang-side.webp",
           "/images/3d/danhuaitang-oblique.webp"
         ],
-        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
-        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
-        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：澹怀堂位于长春园南向正宫门内，为长春园正殿；本景即长春园宫门区，南起宫门前大影壁，北至临河众乐亭，南北长220米、东西宽95米，占地2.1万平方米，建筑面积2650平方米。；长春园宫门于乾隆十二年（1747）建成，门楣悬挂乾隆帝御笔“长春园”额；宫门五间，供皇帝出入，俗称二宫门。。细部形制与尺度为推演。",
-        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Danhuai Tang is the main hall inside Changchun Yuan's south-facing main gate; the gate precinct runs 220 m north-south and 95 m east-west (2.1 ha), with 2,650 m2 of buildings, from the great screen wall to the Zhongle pavilion by the river. The Changchun Yuan gate was completed in 1747 with Qianlong's inscribed plaque; the five-bay gate, known as the Second Palace Gate, served the emperor. Details and dimensions are inferred.",
+        "tool": "Blender 5.3.1 · ymy_kit 参数化精修建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据《圆明园百景图志》本景条目与平面布局以 ymy_kit 参数化精修重建：包含南端大影壁、五间长春园正宫门（悬繁体右起「園春長」匾）及月台一对铜麒麟、东西朝房、三间牌楼门、五间灰瓦黄剪边澹怀堂正殿（悬繁体右起「堂懷澹」匾）、东西配殿、双侧重檐方亭与游廊、北端临河众乐亭及跨河石拱桥。细部尺度为推演示意。",
+        "basisEn": "Rebuilt with Blender 5.3.1 ymy_kit from the Yuanmingyuan Baijing Tuzhi entry and layout: southern great screen wall, five-bay Changchun Yuan Second Palace Gate (plaque reading Changchun Yuan) with bronze Qilin pair, east/west court offices, three-bay ceremonial archway, five-bay Danhuai Tang main hall (yellow-trimmed grey-tile roof, plaque reading Danhuai Tang), side halls, twin double-eave square pavilions, linking corridors, riverside Zhongle pavilion, and northern marble arch bridge. Detailed proportions are inferred.",
         "license": "CC BY-SA 4.0",
-        "camera": "300deg 65deg 130m",
-        "target": "0m 3m 0m",
+        "camera": "320deg 64deg 96m",
+        "target": "0m 3.2m 2m",
         "viewLabels": [
           "正立面",
           "侧立面",
@@ -2794,13 +2794,13 @@
           "/images/3d/siyongzhai-side.webp",
           "/images/3d/siyongzhai-oblique.webp"
         ],
-        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
-        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
-        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：思永斋位于含经堂西侧偏南环岛上，是一处园中园；主体占地1.5万平方米，建筑面积2800平方米，于乾隆十二年（1747）基本建成。；乾隆帝御书“思永斋”“横秀亭”“山色湖光共一楼”等匾，另见结春芳、迎步廊、抱清楼、小有天园等景物。。细部形制与尺度为推演。",
-        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Siyong Zhai stands on a ring-moated island south-west of Hanjing Tang, a garden-within-garden of 1.5 ha with 2,800 m2 of buildings, basically completed in 1747. Qianlong inscribed plaques including Siyong Zhai, Hengxiu Ting and \"Mountain Colours and Lake Light in One Tower\"; other named features are Jiechun Fang, Yingbu Lang, Baoqing Lou and Xiaoyoutian Yuan. Details and dimensions are inferred.",
+        "tool": "Blender 5.3.1 · ymy_kit 参数化精修建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据《圆明园百景图志》本景条目与环岛园中园格局以 ymy_kit 参数化精修重建：四面环水块石驳岸岛台、南东两座单孔汉白玉石拱桥、五间灰瓦绿剪边思永斋正殿（悬繁体右起「齋永思」匾）、南向三间门殿、西南重檐方亭（横秀亭）、东北二层抱清楼、迎步廊与东侧结春芳斋屋，辅以荷叶、太湖石及松柳。细部尺度为推演示意。",
+        "basisEn": "Rebuilt with Blender 5.3.1 ymy_kit from the Yuanmingyuan Baijing Tuzhi entry and ring-moated island plan: stone-revetted island surrounded by water with south and east marble arch bridges, five-bay Siyong Zhai main hall (green-trimmed grey-tile roof, plaque reading Siyong Zhai), south gatehouse, double-eave Hengxiu square pavilion, two-story Baoqing Lou tower, Yingbu Lang corridors, east study wing, lotus pads, rockeries, pines, and willows. Detailed proportions are inferred.",
         "license": "CC BY-SA 4.0",
-        "camera": "300deg 65deg 130m",
-        "target": "0m 3m 0m",
+        "camera": "322deg 64deg 84m",
+        "target": "0m 3.0m 0m",
         "viewLabels": [
           "正立面",
           "侧立面",
@@ -2882,13 +2882,13 @@
           "/images/3d/zhuanxiangfan-side.webp",
           "/images/3d/zhuanxiangfan-oblique.webp"
         ],
-        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
-        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
-        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：转香帆（一作转湘帆）位于泽兰堂东侧高台地上，前俯巨湖，直北即为西洋楼线法山，占地2000平方米，建筑面积600平方米。；本景群于乾隆十二年（1747）基本建成，同年八月挂讫“平畴交远风”御笔匾。。细部形制与尺度为推演。",
-        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Zhuanxiang Fan stands on a raised terrace east of Zelan Tang, overlooking the great lake with Perspective Hill of the Western Mansions directly north; it covers 2,000 m2 with 600 m2 of buildings. The group was basically completed in 1747, when the Qianlong plaque Pingchou Jiao Yuanfeng was hung. Details and dimensions are inferred.",
+        "tool": "Blender 5.3.1 · ymy_kit 参数化精修建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据《圆明园百景图志》本景条目与高台临湖布局以 ymy_kit 参数化精修重建：抬升石驳岸高台与临水踏步石阶、三间灰瓦绿剪边歇山顶主殿（悬乾隆御书繁体右起「風遠交疇平」匾）、东侧临水配轩、西南攒尖方亭与连廊、粉墙及湖畔荷叶松柳。细部尺度为推演示意。",
+        "basisEn": "Rebuilt with Blender 5.3.1 ymy_kit from the Yuanmingyuan Baijing Tuzhi entry and elevated lakeside terrace layout: dressed-stone terrace with waterfront steps, three-bay grey-tile xieshan main hall (plaque reading Pingchou Jiao Yuanfeng), east lakeside wing, SW square pavilion, covered corridors, whitewashed garden walls, lotus pads, willows, and pines. Proportions inferred.",
         "license": "CC BY-SA 4.0",
-        "camera": "300deg 65deg 130m",
-        "target": "0m 3m 0m",
+        "camera": "324deg 64deg 68m",
+        "target": "0m 3.6m 1.5m",
         "viewLabels": [
           "正立面",
           "侧立面",
@@ -2926,13 +2926,13 @@
           "/images/3d/yingqingzhai-side.webp",
           "/images/3d/yingqingzhai-oblique.webp"
         ],
-        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
-        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
-        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：映清斋位于玉玲珑馆之南，占地5000平方米，建筑面积1100平方米，为乾隆三十一年（1766）新添建。；园区共有殿宇房间二十二间、楼一座五间、映清斋一座九间、重檐四方亭一座、六方亭一座、游廊五十间；另有昭旷亭、晴望楼、益思堂、豁如室等。。细部形制与尺度为推演。",
-        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Yingqing Zhai lies south of Yulinglong Guan, covering 5,000 m2 with 1,100 m2 of buildings, added in 1766. The complex had 22 rooms, a five-bay tower, the nine-bay Yingqing Zhai, one double-eaved square pavilion, one hexagonal pavilion and fifty bays of corridors; other names include Zhaokuang Ting, Qingwang Lou, Yisi Tang and Huoru Shi. Details and dimensions are inferred.",
+        "tool": "Blender 5.3.1 · ymy_kit 参数化精修建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据《圆明园百景图志》本景条目与三面临池布局以 ymy_kit 参数化精修重建：块石驳岸半岛与南侧单孔汉白玉拱桥、面阔九间卷棚顶映清斋主斋（悬繁体右起「齋清映」匾）、左右弓形面水游廊、临池重檐昭旷方亭、东北二层晴望楼与北侧益思堂。细部尺度为推演示意。",
+        "basisEn": "Rebuilt with Blender 5.3.1 ymy_kit from the Yuanmingyuan Baijing Tuzhi entry and three-sided waterfront plan: stone-revetted peninsula with southern marble arch bridge, nine-bay rolled-ridge Yingqing Zhai study hall (plaque reading Yingqing Zhai), bow-shaped flanking corridors, double-eave Zhaokuang square pavilion, two-story Qingwang Lou tower, and Yisi Tang hall. Proportions inferred.",
         "license": "CC BY-SA 4.0",
-        "camera": "300deg 65deg 130m",
-        "target": "0m 3m 0m",
+        "camera": "322deg 64deg 84m",
+        "target": "0m 3.0m -1.5m",
         "viewLabels": [
           "正立面",
           "侧立面",
@@ -2970,13 +2970,13 @@
           "/images/3d/ruyuan-side.webp",
           "/images/3d/ruyuan-oblique.webp"
         ],
-        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
-        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
-        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：如园位于长春园宫门区东侧，是一处园中园，占地1.9万平方米，建筑面积2800平方米，为乾隆三十二年（1767）基本建成，仿江宁瞻园。；乾隆御书匾文“如园”“新赏室”“观云榭”，另有含芳书屋、挹泉榭、敦素堂、静虚斋、明漪楼、深宁堂、合翠轩、写镜亭、冠霞阁等。。细部形制与尺度为推演。",
-        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Ruyuan, a garden-within-garden east of Changchun Yuan's gate precinct, covers 1.9 ha with 2,800 m2 of buildings; basically completed in 1767, it imitates Zhan Garden in Jiangning (Nanjing). Qianlong inscribed Ruyuan, Xinshang Shi and Guanyun Xie; other named features include Hanfang Shuwu, Yiquan Xie, Dunse Tang, Jingxu Zhai, Mingyi Lou, Shenning Tang, Hecui Xuan, Xiejiang Ting and Guanxia Ge. Details and dimensions are inferred.",
+        "tool": "Blender 5.3.1 · ymy_kit 参数化精修建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据《圆明园百景图志》本景条目及仿江宁瞻园格局以 ymy_kit 参数化精修重建：粉墙环抱园中园、南向门殿与旱地入口石坪、五间灰瓦绿剪边如园正殿（悬繁体右起「園如」匾）、东北二层冠霞阁、东西观云榭与含芳书屋、南岸写镜方亭、折转游廊、中央曲池与单孔汉白玉拱桥，辅以太湖石驳岸峰峦及松柳。细部尺度为推演示意。",
+        "basisEn": "Rebuilt with Blender 5.3.1 ymy_kit from the Yuanmingyuan Baijing Tuzhi entry and Zhan Yuan-inspired plan: whitewashed enclosing walls, south gatehouse on dry stone apron, five-bay Ruyuan main hall (green-trimmed grey-tile roof, plaque reading Ruyuan), two-story Guanxia Ge tower, Guanyun Xie and Hanfang Study wings, Xiejing square pavilion, zig-zag corridors, central pond with marble arch bridge, Taihu rockery banks, pines, and willows. Detailed proportions are inferred.",
         "license": "CC BY-SA 4.0",
-        "camera": "300deg 65deg 130m",
-        "target": "0m 3m 0m",
+        "camera": "322deg 64deg 80m",
+        "target": "0m 2.8m 1m",
         "viewLabels": [
           "正立面",
           "侧立面",
@@ -3014,13 +3014,13 @@
           "/images/3d/jianyuan-side.webp",
           "/images/3d/jianyuan-oblique.webp"
         ],
-        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
-        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
-        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：鉴园位于如园东北，西临长湖，东倚园墙，是一处园中园，占地6000平方米，建筑面积1900平方米，于乾隆三十二年（1767）基本建成，略仿扬州趣园。；园内有乐性斋、师善堂、开益轩、芳晖楼、漱琼斋、绿净榭等，西向临湖敞宇五间，外檐悬“鉴园”额。。细部形制与尺度为推演。",
-        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Jianyuan lies north-east of Ruyuan, west-facing the long lake and bounded by the garden wall on the east; a garden-within-garden of 6,000 m2 with 1,900 m2 of buildings, basically completed in 1767 in the manner of Qu Garden in Yangzhou. Named structures include Lexing Zhai, Shishan Tang, Kaiyi Xuan, Fanghui Lou, Shuqiong Zhai and Lujing Xie; a five-bay open hall facing west to the lake bore the Jianyuan plaque. Details and dimensions are inferred.",
+        "tool": "Blender 5.3.1 · ymy_kit 参数化精修建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据《圆明园百景图志》本景条目及仿扬州趣园格局以 ymy_kit 参数化精修重建：西临长湖东倚园墙的粉墙园中园、五间灰瓦绿剪边临湖敞宇（悬繁体右起「園鑑」匾）、东北二层芳晖楼、乐性斋与师善堂院落、曲廊、西南角亭、西侧单孔石拱桥及太湖石松柳。细部尺度为推演示意。",
+        "basisEn": "Rebuilt with Blender 5.3.1 ymy_kit from the Yuanmingyuan Baijing Tuzhi entry and Qu Yuan-inspired layout: whitewashed garden-within-a-garden bordering Changhu Lake and east palace wall, five-bay lakeside open hall (plaque reading Jianyuan), two-story Fanghui Lou tower, Lexing Zhai and Shishan Tang halls, linking corridors, corner square pavilion, western marble arch bridge, rockeries, pines, and willows. Proportions inferred.",
         "license": "CC BY-SA 4.0",
-        "camera": "300deg 65deg 130m",
-        "target": "0m 3m 0m",
+        "camera": "322deg 64deg 82m",
+        "target": "1m 3.0m -1.5m",
         "viewLabels": [
           "正立面",
           "侧立面",
@@ -3102,13 +3102,13 @@
           "/images/3d/chunzezhai-side.webp",
           "/images/3d/chunzezhai-oblique.webp"
         ],
-        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
-        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
-        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：春泽斋在展诗应律紧西侧，北临后湖、南俯清池；东西宽125米、南北长70米，占地8500平方米，建筑面积1800平方米。；西侧主院正殿面阔七间，接三间前抱厦、五间后抱厦，外檐悬“春泽斋”匾，内额“十分春”；殿宇55间、游廊105间，四方、六方、十字亭各一座。。细部形制与尺度为推演。",
-        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Chunze Zhai lies immediately west of Zhanshi Yinglv, north of the rear lake and south over a clear pond; 125 m east-west by 70 m north-south (8,500 m2) with 1,800 m2 of buildings. The main hall is seven bays wide with a three-bay front porch and five-bay rear porch, bearing the Chunze Zhai plaque and inner plaque Shifen Chun; the complex had 55 rooms, 105 bays of corridors, and square, hexagonal and cross-shaped pavilions. Details and dimensions are inferred.",
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据《圆明园百景图志》（第 452–455 页）以 ymy_kit 参数化精修重建：七间春泽斋主殿带三间前抱厦与五间后抱厦（悬繁体右起「齋澤春」匾）、东西连廊、水心榭、西南四方亭、东侧六方亭、畅惠轩示意及南向单孔汉白玉石拱桥与南北湖池驳岸。",
+        "basisEn": "Upgraded parametric build in ymy_kit from Yuanmingyuan Baijing Tuzhi (pp. 452–455): 7-bay Chunze Zhai main hall with 3-bay front and 5-bay rear porches (Chunze Zhai plaque), corridors, Shuixin Xie pavilion, SW square pavilion, east hexagonal pavilion, rear annex and south marble bridge between north lake and south pond.",
         "license": "CC BY-SA 4.0",
-        "camera": "300deg 65deg 130m",
-        "target": "0m 3m 0m",
+        "camera": "214deg 64deg 108m",
+        "target": "0m 3.2m 0m",
         "viewLabels": [
           "正立面",
           "侧立面",
@@ -3146,13 +3146,13 @@
           "/images/3d/shengdongshi-side.webp",
           "/images/3d/shengdongshi-oblique.webp"
         ],
-        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
-        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
-        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：生冬室位居春泽斋池南，连同南边卧云轩小岛，南北长115米、东西宽130米，陆地约8000平方米，建筑面积1850平方米，为绮春园四序景观之一。；园内殿宇、楼亭、游廊、房间共76座341间；生冬室之目始见于嘉庆十二年（1807），其前身可追溯到明善堂、含淳堂。。细部形制与尺度为推演。",
-        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Shengdong Shi lies south of the Chunze Zhai pond together with the Woyun Xuan islet to the south; 115 m north-south by 130 m east-west (8,000 m2 of land) with 1,850 m2 of buildings, one of Qichun Yuan's four-season scenes. The precinct had 76 buildings and 341 rooms; the name Shengdong Shi appears in 1807, succeeding Mingshan Tang and Hanchun Tang. Details and dimensions are inferred.",
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据《圆明园百景图志》条目摘要以 ymy_kit 参数化精修重建：五间生冬室主殿（悬繁体右起「室冬生」匾）、后排五间明善堂、东西对称厢房与围合游廊、西岸菡萏榭、东角方亭、南向荷池及跨水单孔汉白玉石拱桥连南岛敞厅。",
+        "basisEn": "Upgraded parametric build in ymy_kit from Yuanmingyuan Baijing Tuzhi: 5-bay Shengdong Shi main hall (Shengdong Shi plaque), rear 5-bay Mingshan Tang, flanking wings and corridors, waterside Handan Xie, east square pavilion, south lotus pond and marble bridge to south islet.",
         "license": "CC BY-SA 4.0",
-        "camera": "300deg 65deg 130m",
-        "target": "0m 3m 0m",
+        "camera": "214deg 64deg 108m",
+        "target": "0m 3.4m -2m",
         "viewLabels": [
           "正立面",
           "侧立面",
@@ -3190,13 +3190,13 @@
           "/images/3d/songfenglouyue-side.webp",
           "/images/3d/songfenglouyue-oblique.webp"
         ],
-        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
-        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
-        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：松风萝月位于绮春园后湖北岸西部，为临湖屋宇三间，建筑面积500平方米，连同后湖总占地17.5万平方米。；本景实指后湖北岸、西岸几个独立景物，含松风萝月与眺吟楼等。。细部形制与尺度为推演。",
-        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Songfeng Luoyue stands on the west part of the north bank of Qichun Yuan's rear lake; three lakeside bays with 500 m2 of buildings, within a lake-and-shore area of about 17.5 ha. The scene denotes several independent features on the north and west banks, including Songfeng Luoyue and Tiaoyin Lou. Details and dimensions are inferred.",
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据《圆明园百景图志》（第 460–463 页）以 ymy_kit 参数化精修重建：后湖北岸三间卷棚顶临湖松风萝月堂（悬繁体右起「月蘿風松」匾）、层级木构码头、东侧二层眺吟楼、连廊及西侧单孔汉白玉石拱桥连小岛方亭与松石土丘。",
+        "basisEn": "Upgraded parametric build in ymy_kit from Yuanmingyuan Baijing Tuzhi (pp. 460–463): 3-bay rolled-ridge lakeside Songfeng Luoyue hall (Songfeng Luoyue plaque), stepped timber dock, flanking two-story Tiaoyin Lou, veranda, west marble bridge to islet pavilion, pine knoll and broad rear lake.",
         "license": "CC BY-SA 4.0",
-        "camera": "300deg 65deg 130m",
-        "target": "0m 3m 0m",
+        "camera": "214deg 64deg 96m",
+        "target": "0m 3.2m -2m",
         "viewLabels": [
           "正立面",
           "侧立面",
@@ -3467,11 +3467,43 @@
       "category": "西洋楼",
       "x": 906,
       "y": 222,
-      "ref": "《圆明园百景图志》（圆明园管理处编）",
-      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
-      "annotation": "西洋楼景区建筑之一，列入《圆明园盛世一百零八景图注》108 景体系；具体图注待补。",
-      "annotationEn": "One of the structures of the Western Mansions (Xiyang Lou), listed in the 108-scene register; full annotation pending."
+      "ref": "1786《西洋楼二十景》第十九图「线法山东门」",
+      "refEn": "Twenty Views of Xiyang Lou (1786), Plate 19: East Gate of Xianfa Shan",
+      "status": "done",
+      "annotation": "即西洋楼景区线法山东门（俗称螺蛳牌楼），为中西合璧的三券凯旋门式巴洛克石牌坊，券额与柱身浮雕贝壳、番草与缠绕葡萄藤叶，门前配对称荷花池。",
+      "annotationEn": "The east gate of Xianfa Shan in Xiyang Lou (known as the Spiral Archway), a three-arch Baroque marble triumphal gateway carved with shells, acanthus scrollwork, and spiral vine pilasters, flanked by symmetrical lotus ponds.",
+      "tier": "B",
+      "image": "/images/restorations/luosipaifang.webp",
+      "thumb": "/images/thumbs/luosipaifang.webp",
+      "model": "Blender 5.3.1 三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.1 3D base + Gemini photorealistic restoration",
+      "prompt": "依据 1786 年《圆明园西洋楼二十景》第十九图「线法山东门」及三维底稿视角，绘制清代长春园西洋楼「螺丝牌坊」（螺蛳牌楼）写实复原图：三券凯旋门式汉白玉巴洛克石牌坊（中券高大、两侧券略低），旋卷缠枝浮雕壁柱、贝壳与卷涡山花顶饰、石刻花瓶柱顶、孔雀蓝/翡翠绿/明黄琉璃压顶与两侧低矮赤陶砖石翼墙；前铺石道，两侧对称汉白玉池沿荷花池倒映牌坊与晴空；规整柏篱与古松环绕，北京秋日午后暖阳，自然光影。牌坊匾额处保持素面浮雕留白，画面无任何文字、印章、水印与现代设施。",
+      "model3d": {
+        "glb": "/models/luosipaifang.glb",
+        "hero": "/images/3d/luosipaifang-hero.webp",
+        "views": [
+          "/images/3d/luosipaifang-front.webp",
+          "/images/3d/luosipaifang-side.webp",
+          "/images/3d/luosipaifang-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据 1786 年《西洋楼二十景》铜版画第十九图「线法山东门」与公开文献形制以 ymy_kit 参数化建模：三券凯旋门式汉白玉巴洛克石牌坊、旋卷涡纹壁柱、扇形贝壳冠饰、六座石刻花瓶、绿黄与孔雀蓝琉璃压顶、对称荷花池与规整柏篱；全程无中文匾额及文字，具体尺幅为推演示意。",
+        "basisEn": "Parametrically modeled in Blender 5.3.1 ymy_kit from Plate 19 (East Gate of Xianfa Shan) of the 1786 Twenty Views copperplates and published descriptions: triple-arch Baroque marble gateway, spiral-ribbed pilasters, radiating scallop-shell crest, six carved stone urns, glazed ceramic trim, flanking lotus pools, and clipped cypress hedges; zero text or plaques, dimensions inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "328deg 70deg 34m",
+        "target": "0m 4.2m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "xianfaqiang",
@@ -3481,11 +3513,43 @@
       "category": "西洋楼",
       "x": 926,
       "y": 126,
-      "ref": "《圆明园百景图志》（圆明园管理处编）",
-      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "ref": "1786《西洋楼二十景》第二十图「湖东线法画」",
+      "refEn": "Twenty Views of Xiyang Lou (1786), Plate 20: Lake-East Perspective Painting",
+      "status": "done",
       "annotation": "即线法画景区方湖东岸的七道左右对称八字形断墙，墙面悬挂西方景物油画；从方湖西岸线法山上东眺形成透视深远的西方街市街景，铜版图标名「湖东线法画」。",
-      "annotationEn": "The seven symmetrical splayed viewing walls on the east bank of the square lake at Xianfa Hua, hung with Western scene paintings; seen from Xianfa Shan on the west bank they create a deep perspective of a Western street, labelled “Lake-East Perspective Painting” on the copperplate."
+      "annotationEn": "The seven symmetrical splayed viewing walls on the east bank of the square lake at Xianfa Hua, hung with Western scene paintings; seen from Xianfa Shan on the west bank they create a deep perspective of a Western street, labelled “Lake-East Perspective Painting” on the copperplate.",
+      "tier": "B",
+      "image": "/images/restorations/xianfaqiang.webp",
+      "thumb": "/images/thumbs/xianfaqiang.webp",
+      "model": "Blender 5.3.1 三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.1 3D base + Gemini photorealistic restoration",
+      "prompt": "依据 1786 年《圆明园西洋楼二十景》第二十图「湖东线法画」及高位三分之四建筑构造底稿，绘制清代长春园西洋楼「线法墙」写实复原图：方河东岸汉白玉驳岸与石阶台上，严格排列七道左右对称、由西向东渐宽间距的八字形砖石透视屏风断墙，外背侧呈现清代暖红与青灰混砌砖墙及竖向砖扶壁，白石壁柱与翡翠绿/明黄琉璃压顶饰石瓶；内侧朝中轴悬挂无文字的欧式古典街景焦点透视油画画屏，东端矗立高大巴洛克封口大墙（绘远方穹顶教堂与柱廊通景）；两侧柏篱与苍松环抱，北京秋日午后斜阳，画面无任何文字、字母、印章、水印或现代设施。",
+      "model3d": {
+        "glb": "/models/xianfaqiang.glb",
+        "hero": "/images/3d/xianfaqiang-hero.webp",
+        "views": [
+          "/images/3d/xianfaqiang-front.webp",
+          "/images/3d/xianfaqiang-side.webp",
+          "/images/3d/xianfaqiang-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据 1786 年《西洋楼二十景》铜版画第二十图「湖东线法画」与 108 景条目说明以 ymy_kit 建构高位构造模型（与「线法画」远眺视角互补）：方河东岸石阶台上排列七道左右对称八字形砖石透视屏风断墙及东端封口大墙，内侧嵌无文字欧式古典街景与穹顶教堂透视画屏，外侧设清代砖砌扶壁与白石壁柱，顶饰绿黄/孔雀蓝琉璃压顶；细部尺度与画幅比例为推演示意。",
+        "basisEn": "Parametrically modeled in Blender 5.3.1 ymy_kit from Plate 20 (Lake-East Perspective Painting) of the 1786 copperplates as an elevated construction study complementing Xianfa Hua: seven symmetrical pairs of splayed brick-and-marble perspective screen walls on the east terrace of Fanghe leading to a tall closing backdrop wall, inner text-free European colonnade/dome perspective murals, outer masonry buttresses, marble pilasters, and glazed ceramic copings; dimensions inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "312deg 64deg 64m",
+        "target": "8m 3.8m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "zhonghetang",
@@ -3497,9 +3561,41 @@
       "y": 434,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "位于绮春园宫门区迎晖殿之北、寿山之前；迎晖殿景区南起宫门前影壁，北至中和堂后边寿山。",
-      "annotationEn": "North of Yinghui Hall in the Qichun Yuan gate precinct and south of Shoushan Hill; the Yinghui Hall scene runs from the screen wall before the gate north to Shoushan beyond Zhonghe Tang."
+      "annotationEn": "North of Yinghui Hall in the Qichun Yuan gate precinct and south of Shoushan Hill; the Yinghui Hall scene runs from the screen wall before the gate north to Shoushan beyond Zhonghe Tang.",
+      "tier": "B",
+      "image": "/images/restorations/zhonghetang.webp",
+      "thumb": "/images/thumbs/zhonghetang.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘绮春园宫门区核心礼仪殿堂「中和堂」：五间歇山顶灰瓦绿琉璃剪边主殿（高耸汉白玉须弥座台基、悬繁体右起「堂和中」金字蓝底匾额，檐下无楹联）、东西三间卷棚配殿、南向三间二门垂花门楼、抄手游廊围合庭院，以及北倚寿山叠石峰巅上的攒尖方亭与松树秋杏。",
+      "model3d": {
+        "glb": "/models/zhonghetang.glb",
+        "hero": "/images/3d/zhonghetang-hero.webp",
+        "views": [
+          "/images/3d/zhonghetang-front.webp",
+          "/images/3d/zhonghetang-side.webp",
+          "/images/3d/zhonghetang-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据仓库 108 景条目（绮春园宫门区迎晖殿北、寿山南）及清代宫廷院落形制构建：须弥座五间歇山顶主殿（匾「堂和中」）、东西配殿、南二门、抄手游廊及北侧寿山顶观景方亭。细部尺度为考据推演。",
+        "basisEn": "Parametric build from the 108-scene register (north of Yinghui Hall, south of Shoushan in Qichun Yuan) and Qing palace courtyard conventions: Xumizuo 5-bay main hall (Zhonghe Tang plaque), flanking side halls, south gatehouse, covered corridors and Shoushan summit pavilion. Fine details are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "214deg 64deg 86m",
+        "target": "0m 3.6m -2m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "changhetang",
@@ -3507,8 +3603,8 @@
       "en": "Changhe Tang",
       "garden": "绮春园",
       "category": "堂",
-      "x": 762,
-      "y": 470,
+      "x": 648,
+      "y": 540,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
       "status": "done",
@@ -3541,13 +3637,45 @@
       "en": "Lvman Xuan",
       "garden": "绮春园",
       "category": "楼阁",
-      "x": 782,
-      "y": 470,
-      "ref": "《圆明园百景图志》（圆明园管理处编）",
-      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
-      "annotation": "位于含辉楼南侧曲溪南岛（与畅和堂南北相对）；两景共有殿宇51间、游廊48间，四方亭、方胜亭各一座，建筑面积1950平方米。",
-      "annotationEn": "On the southern islet of the winding stream south of Hanhui Lou, facing Changhe Tang across the water; the two scenes share 51 rooms, 48 bays of corridors, a square and a lozenge pavilion, 1,950 m2 in all."
+      "x": 642,
+      "y": 514,
+      "ref": "《圆明园百景图志》；1874 样式雷图；大宫门区历史文脉研究",
+      "refEn": "Yuanmingyuan Baijing Tuzhi; 1874 Yangshi Lei plan; 2017 Grand Palace Gate heritage report",
+      "status": "done",
+      "annotation": "位于绮春园含晖楼南湖之北岛（与南岛畅和堂隔水相对），两岛共占地约1.1万平方米，共有大小房间51间、游廊48间。正殿绿满轩为转角殿五间，东北设坐北朝南敞厅三间（悬「皎镜涵空」匾），西北建双连亭「袭矩亭」（样式雷图作「袭炬亭」），亭西北架木桥通北岸以望含晖楼「排青幌」城关；1860年幸存，1900年毁于乱兵。",
+      "annotationEn": "On the North Island of the lake south of Hanhui Lou (facing Changhe Tang on the South Island); together the two islets cover 1.1 ha with 51 rooms and 48 corridor bays. The main hall is a 5-bay L-shaped corner-turning hall, paired with a NE 3-bay open hall inscribed Jiaojing Hankong, a NW twin-linked pavilion (Xiju Ting), and a NW timber bridge to the north bank facing Hanhui Lou’s Paiqinghuang gate. Survived 1860; lost in 1900.",
+      "tier": "B",
+      "image": "/images/restorations/lvmanxuan.webp",
+      "thumb": "/images/thumbs/lvmanxuan.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘绮春园含晖楼南湖北岛「绿满轩」：灰瓦绿琉璃剪边卷棚顶转角殿五间（南向三间折北转二间，悬繁体右起「軒滿綠」金字蓝底匾，红柱素净无楹联）、东廊通向东北坐北朝南三间敞厅「皎镜涵空」（匾「空涵鏡皎」）、西廊连西北双连亭「袭矩亭」、西北朱栏深木桥通往北岸，环岛垂柳青松、荷池倒影与太湖石。",
+      "model3d": {
+        "glb": "/models/lvmanxuan.glb",
+        "hero": "/images/3d/lvmanxuan-hero.webp",
+        "views": [
+          "/images/3d/lvmanxuan-front.webp",
+          "/images/3d/lvmanxuan-side.webp",
+          "/images/3d/lvmanxuan-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据同治十三年（1874）样式雷《圆明三园河道地盘全图》（故宫博物院刊第 96 页考释）与《圆明园大宫门区历史文脉调查研究》（2017，pp. 163–164）重构：纠正旧版误作南岛与直排五间之偏差，复原北岛转角殿五间（匾「軒滿綠」）、东北坐北朝南三间敞厅「皎镜涵空」、西北双连亭「袭矩亭」及西北木桥通北岸布局。细部尺度为考据推演。",
+        "basisEn": "Rebuilt from the 1874 Yangshi Lei Three Gardens Waterways Plan (Palace Museum Journal p. 96) and the 2017 Grand Palace Gate Heritage Survey (pp. 163-164): corrects earlier south-island and straight-hall errors to depict the North Island L-shaped 5-bay corner-turning hall (Lvman Xuan plaque), NE 3-bay open hall (Jiaojing Hankong), NW twin-linked pavilion (Xiju Ting), and NW timber bridge to the north bank. Fine dimensions are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "216deg 62deg 88m",
+        "target": "0m 2.8m -2.5m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "zhaoliangxie",
@@ -3555,13 +3683,45 @@
       "en": "Zhaoliang Xie",
       "garden": "绮春园",
       "category": "湖景",
-      "x": 802,
-      "y": 418,
+      "x": 634,
+      "y": 472,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
-      "annotation": "位于含辉楼景区内，与含辉楼同为嘉庆朝御制诗题咏之景；含辉楼景区南北长200米、东西宽310米，占地5万余平方米。",
-      "annotationEn": "Within the Hanhui Lou scene, and like it celebrated in Jiaqing's poems; the precinct measures 200 m north-south by 310 m east-west, over 5 ha."
+      "status": "done",
+      "annotation": "位于含晖楼景区内，与含晖楼同为嘉庆朝御制诗题咏之景；含晖楼景区南北长200米、东西宽310米，占地5万余平方米。",
+      "annotationEn": "Within the Hanhui Lou scene, and like it celebrated in Jiaqing's poems; the precinct measures 200 m north-south by 310 m east-west, over 5 ha.",
+      "tier": "B",
+      "image": "/images/restorations/zhaoliangxie.webp",
+      "thumb": "/images/thumbs/zhaoliangxie.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘绮春园含晖楼景区临水水榭「招凉榭」：三间卷棚顶灰瓦绿琉璃剪边临湖水榭（汉白玉须弥座望柱栏板，悬繁体右起「榭涼招」金字蓝底匾额）、南探荷塘的木质层级船埠码头、西北三间书斋与转角游廊、东侧攒尖观景方亭与单孔汉白玉石拱桥，以及环岸垂柳、太湖石峰与莲叶水面。",
+      "model3d": {
+        "glb": "/models/zhaoliangxie.glb",
+        "hero": "/images/3d/zhaoliangxie-hero.webp",
+        "views": [
+          "/images/3d/zhaoliangxie-front.webp",
+          "/images/3d/zhaoliangxie-side.webp",
+          "/images/3d/zhaoliangxie-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据仓库 108 景条目（含晖楼景区内嘉庆朝御制诗题咏之景）意象构建：三间卷棚顶临水水榭（匾「榭涼招」）、南向木构船埠码头、西北书斋、东侧方亭、游廊及东岸单孔汉白玉石拱桥。细部尺度为考据推演。",
+        "basisEn": "Parametric build from the 108-scene register (waterside pavilion within Hanhui Lou celebrated in Jiaqing's poetry): 3-bay rolled-ridge pavilion (Zhaoliang Xie plaque), south stepped timber dock, NW study, east square pavilion, corridors and east marble bridge. Fine details are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "216deg 62deg 74m",
+        "target": "0m 2.8m -2.5m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "hanhuilou",
@@ -3569,13 +3729,45 @@
       "en": "Hanhui Lou",
       "garden": "绮春园",
       "category": "楼阁",
-      "x": 818,
-      "y": 538,
-      "ref": "《圆明园百景图志》（圆明园管理处编）",
-      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
-      "annotation": "位于绮春园西路、北邻延英论道。园址旧称含晖园，嘉庆十六年（1811）庄敬和硕公主病逝后重归绮春园，嘉庆帝命就地建楼；景区由含辉楼与招凉榭组成，建筑面积1800平方米。",
-      "annotationEn": "On the west side of Qichun Yuan, north of Yanying Lundao. The site was formerly Hanhui Yuan; after the death of Princess Zhuangjing in 1811 it returned to Qichun Yuan and Jiaqing ordered the tower built there; the scene comprises Hanhui Lou and Zhaoliang Xie, 1,800 m2."
+      "x": 642,
+      "y": 442,
+      "ref": "《圆明园百景图志》；1874 样式雷图；大宫门区历史文脉研究",
+      "refEn": "Yuanmingyuan Baijing Tuzhi; 1874 Yangshi Lei plan; 2017 Grand Palace Gate heritage report",
+      "status": "done",
+      "annotation": "位于绮春园西路、延英论道之南，旧址为康熙间萼辉园、交辉园与嘉庆初含晖园，嘉庆十六年（1811）并归绮春园后移建改名「含晖楼」。主体坐北朝南上下各七间，楼前设月台与撒马道（嘉庆、道光、咸丰三朝骑射与元宵观灯处），后院东西配殿各五间，四周环墙，东设「环翠门」，南设城关（北额「排青幌」、南额「护松扉」），1860年毁于英法联军。",
+      "annotationEn": "In western Qichun Yuan south of Yanying Lundao, rebuilt in 1811 on a former princely/princess garden site (Hanhui Yuan). The south-facing two-story main tower has 7 bays on both floors, a front moon terrace and imperial archery ground (Samadao) used by Emperors Jiaqing, Daoguang, and Xianfeng, a rear courtyard with 5-bay east and west wings, and perimeter walls with East Huancui Gate and a South Pass Gate (inscribed Paiqinghuang north / Husongfei south). Burned in 1860.",
+      "tier": "B",
+      "image": "/images/restorations/hanhuilou.webp",
+      "thumb": "/images/thumbs/hanhuilou.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘绮春园西路二层七间主楼「含晖楼」：汉白玉须弥座与宽阔月台上的上下各七间重檐歇山顶灰瓦绿琉璃剪边高楼（底层檐下悬繁体右起「樓暉含」金字蓝底匾，红柱素净无楹联）、后院东西五间卷棚配殿与连廊、楼前撒马道射圃、四周白墙、东向「环翠门」、南向砖石城关（三间歇山门楼、南额石匾「扉松護」）、清池单孔汉白玉石拱桥及疏柳苍松。",
+      "model3d": {
+        "glb": "/models/hanhuilou.glb",
+        "hero": "/images/3d/hanhuilou-hero.webp",
+        "views": [
+          "/images/3d/hanhuilou-front.webp",
+          "/images/3d/hanhuilou-side.webp",
+          "/images/3d/hanhuilou-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据同治十三年（1874）样式雷《圆明三园河道地盘全图》（故宫博物院刊第 96 页考释）与《圆明园大宫门区历史文脉调查研究》（2017，pp. 161–163）重构：上下各七间重檐主楼（匾「樓暉含」）、前设月台与撒马道、后院东西五间卷棚配殿、围墙、东「环翠门」、南城关（北额「排青幌」/ 南额「护松扉」）及南向清池石拱桥。细部尺度为考据推演。",
+        "basisEn": "Rebuilt from the 1874 Yangshi Lei Three Gardens Waterways Plan (Palace Museum Journal p. 96) and the 2017 Grand Palace Gate Heritage Survey (pp. 161-163): 7-bay two-story double-eave tower (Hanhui Lou plaque), front moon terrace and Samadao archery ground, rear courtyard 5-bay east/west wings, enclosure walls with East Huancui Gate and South Pass Gate (Paiqinghuang / Husongfei), and south marble bridge. Fine dimensions are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "218deg 62deg 96m",
+        "target": "0m 4.6m -6m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "yanshousi",
@@ -3587,9 +3779,41 @@
       "y": 458,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "位于绮春园西路，亦称竹林院，与清夏斋东西并列；东为寺庙园林延寿寺（建筑面积1500平方米），北山门额「竹林院」，东城关额「环秀」。",
-      "annotationEn": "On the west side of Qichun Yuan, also called Zhulin Yuan, paired east-west with Qingxia Zhai; a temple garden of 1,500 m2 with the north gate inscribed “Zhulin Yuan” and the east gate “Huanxiu.”"
+      "annotationEn": "On the west side of Qichun Yuan, also called Zhulin Yuan, paired east-west with Qingxia Zhai; a temple garden of 1,500 m2 with the north gate inscribed “Zhulin Yuan” and the east gate “Huanxiu.”",
+      "tier": "B",
+      "image": "/images/restorations/yanshousi.webp",
+      "thumb": "/images/thumbs/yanshousi.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘绮春园西路寺庙园林「延寿寺（竹林院）」：朱红宫墙围合院落、南向三间灰瓦山门与白石御道、中庭鎏金青铜香炉与对称钟鼓攒尖方亭、东西配殿、五间歇山顶灰瓦绿剪边大殿（悬繁体右起「寺壽延」金字蓝底匾额，无楹联），墙外环绕茂密修竹与古松。",
+      "model3d": {
+        "glb": "/models/yanshousi.glb",
+        "hero": "/images/3d/yanshousi-hero.webp",
+        "views": [
+          "/images/3d/yanshousi-front.webp",
+          "/images/3d/yanshousi-side.webp",
+          "/images/3d/yanshousi-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据仓库 108 景条目（绮春园西路亦称竹林院，寺庙园林）意象构建：红墙合院、三间山门、青铜香炉、钟鼓双亭、东西配殿、五间主殿（匾「寺壽延」）与墙外修竹林。细部尺度为考据推演。",
+        "basisEn": "Parametric build from the 108-scene register (Yanshou Si / Bamboo Grove Temple in west Qichun Yuan): red-walled temple court, south gate, bronze incense burner, twin bell/drum pavilions, flanking halls, 5-bay main hall (Yanshou Si plaque) and bamboo groves. Fine details are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "214deg 64deg 94m",
+        "target": "0m 3.8m -0.5m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "siyishuwu-qichun",
@@ -3615,9 +3839,41 @@
       "y": 570,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "位于展诗应律南侧，东、南、北三面临池，是一处小型寺庙园林；占地3200平方米，建筑面积560平方米，南向方亭式山门悬「庄严法界」匾，门殿见方3.52米。",
-      "annotationEn": "South of Zhanshi Yinglv, a small temple garden surrounded by ponds on three sides; 3,200 m2 with 560 m2 of buildings, its south-facing square-pavilion gate bearing the plaque “Zhuangyan Fajie,” 3.52 m square."
+      "annotationEn": "South of Zhanshi Yinglv, a small temple garden surrounded by ponds on three sides; 3,200 m2 with 560 m2 of buildings, its south-facing square-pavilion gate bearing the plaque “Zhuangyan Fajie,” 3.52 m square.",
+      "tier": "B",
+      "image": "/images/restorations/zhuangyanfajie.webp",
+      "thumb": "/images/thumbs/zhuangyanfajie.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘绮春园临水寺庙园林「庄严法界」：东、南、北三面荷池环绕的红墙寺院、南向单孔汉白玉石拱桥直通标志性方亭式山门（门上悬繁体右起「界法嚴莊」金字蓝底匾额，红柱素净无楹联），院内三间佛殿、青铜香炉与东西卷棚配殿，环岸垂柳青松。",
+      "model3d": {
+        "glb": "/models/zhuangyanfajie.glb",
+        "hero": "/images/3d/zhuangyanfajie-hero.webp",
+        "views": [
+          "/images/3d/zhuangyanfajie-front.webp",
+          "/images/3d/zhuangyanfajie-side.webp",
+          "/images/3d/zhuangyanfajie-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据仓库 108 景条目（展诗应律南侧，东、南、北三面临池，南向方亭式山门悬「庄严法界」匾）意象构建：三面荷池红墙寺院、方亭山门（匾「界法嚴莊」）、内院三间佛殿、东西配殿及南向单孔石拱桥。细部尺度为考据推演。",
+        "basisEn": "Parametric build from the 108-scene register (south of Zhanshi Yinglv, surrounded on three sides by ponds, with square-pavilion mountain gate): waterside red-walled temple court, square-pavilion gate (Zhuangyan Fajie plaque), 3-bay Buddhist main hall, flanking wings and south marble arch bridge. Fine details are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "214deg 64deg 86m",
+        "target": "0m 3.6m 1m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "tianxinshuimian",

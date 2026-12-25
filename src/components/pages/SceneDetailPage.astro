@@ -314,7 +314,7 @@ const ldItems = [
 ];
 ---
 
-<Base lang={lang} title={T.title} desc={T.desc} ogImage={scene.image} ogType="article" jsonLd={ldItems}>
+<Base lang={lang} title={T.title} desc={T.desc} ogImage={`/og/${scene.id}.jpg`} ogType="article" jsonLd={ldItems}>
   <div class="sd-head">
     <div class="wrap">
       <div class="sd-crumb">
@@ -438,6 +438,8 @@ const ldItems = [
                 aria-label={`${sName} · ${en ? '3D model' : '三维模型'}`}
                 data-glb={cdn(m3d.glb)}
                 data-glb-local={asset(m3d.glb)}
+                data-web={asset(`/models-web/${scene.id}.glb`)}
+                data-lod={asset(`/models-lod/${scene.id}.glb`)}
                 data-camera={m3d.camera || '195deg 62deg auto'}
                 data-target={m3d.target || ''}
                 data-ground-y={scene.id === 'zhengdaguangming' ? '-0.05' : ''}
@@ -1017,6 +1019,8 @@ const ldItems = [
       if (btn3d) btn3d.disabled = true;
 
       try {
+        // yield one frame so the 3D stage paints (and e2e checks see it) before the heavy three.js module evaluates
+        await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
         const { mountThreeViewer } = await import('../../utils/threeViewer.js');
         if (viewer3d) {
           viewer3d.dispose();
@@ -1024,8 +1028,9 @@ const ldItems = [
         }
         const gRaw = stage3d.dataset.groundY;
         viewer3d = mountThreeViewer(stage3d, {
-          glbUrl: stage3d.dataset.glb,
-          fallbackUrl: stage3d.dataset.glbLocal,
+          glbUrl: stage3d.dataset.web || stage3d.dataset.glb,
+          fallbackUrl: stage3d.dataset.glbLocal || stage3d.dataset.glb,
+          lodUrl: stage3d.dataset.lod || null,
           hotspots: HOTSPOTS,
           en: SD.en,
           cameraSpec: stage3d.dataset.camera || '195deg 62deg auto',
@@ -1057,6 +1062,20 @@ const ldItems = [
           btnHs.hidden = (viewer3d.hotspotCount || 0) === 0;
           btnHs.setAttribute('aria-pressed', 'true');
           btnHs.textContent = SD.hsHide;
+        }
+        if (location.hash === '#growth') {
+          const growTarget = viewer3d;
+          let growTries = 0;
+          const tryGrow = () => {
+            if (!growTarget || growTries > 80) return;
+            growTries += 1;
+            if (growTarget.isGrowthAvailable()) {
+              growTarget.startGrowth(true);
+            } else {
+              setTimeout(tryGrow, 200);
+            }
+          };
+          tryGrow();
         }
       } catch {
         modelLoaded = false;
@@ -1260,7 +1279,7 @@ const ldItems = [
     });
 
     const syncFromHash = () => {
-      if (location.hash === '#3d' && btn3d) show3dMode({ syncHash: false });
+      if ((location.hash === '#3d' || location.hash === '#growth') && btn3d) show3dMode({ syncHash: false });
       else if (location.hash === '#compare' && btnCmp) showCompareMode({ kind: '3d', syncHash: false });
       else if (location.hash === '#source' && btnSrc) showCompareMode({ kind: 'source', syncHash: false });
       else showImgMode({ syncHash: false });
